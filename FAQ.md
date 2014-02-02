@@ -15,7 +15,7 @@ A: Records should be ordered by key, and then use the `findNearby` method as fol
     } finally {
         fill.reset();
     }
-    // Be sure all non-transactional changes are committed.
+    // Ensure that all non-transactional changes are committed.
     db.checkpoint();
 
 By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular `find` method should be used instead, but it will perform much more slowly than with ordered records.
