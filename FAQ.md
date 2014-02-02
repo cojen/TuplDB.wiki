@@ -1,15 +1,19 @@
-## Q: How can I perform a bulk insert into an index?
+## Q: How can I perform bulk record insertion into an index?
 
 A: Records should be ordered by key, and then use the `findNearby` method as follows:
 
     Index ix = ...
     // For best performance, inserts are non-transactional.
     Cursor fill = ix.newCursor(Transaction.BOGUS);
-    while (more records to insert) {
-        byte[] key = ...
-        byte[] value = ...
-        fill.findNearby(key);
-        fill.store(value);
+    try {
+        while (more records to insert) {
+            byte[] key = ...
+            byte[] value = ...
+            fill.findNearby(key);
+            fill.store(value);
+        }
+    } finally {
+        fill.reset();
     }
     // Be sure all non-transactional changes are committed.
     db.checkpoint();
