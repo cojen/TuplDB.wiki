@@ -1,4 +1,4 @@
-From e-mail correspondence with @broneill:
+_From e-mail correspondence with @broneill:_
 
 CursorFrames are owned by Cursors, and Cursors are owned by the user. When a Cursor is acted upon by the user or is reset, CursorFrames can be safely deleted. For thread safety when binding/unbinding, the Node latch is used.
 
