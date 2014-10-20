@@ -26,6 +26,6 @@ The Tupl tests were run with transactional operations and again without. The non
 
 It should be noted that LMDB is not a good replacement for Tupl. LMDB doesn't offer any safety guarantees when configured without explicit file system sync'ng. The benchmark ran in the fastest mode, which is not resilient against machine crashes. This can result in undefined database corruption. This does not happen with Tupl, even when transactions aren't used.
 
-It should also be noted that the LMDB benchmark results suggest that some database engines were not configured to behave most like LMDB. BDB in particular appears to be running in the default "SYNC" mode, which offers the best durability but the worst performance.
+It should also be noted that the full LMDB benchmark might not have configured all the database engines to behave like LMDB. The BDB results suggest that it might be running in the default "SYNC" mode, which offers the best durability, but the worst performance.
 
 
