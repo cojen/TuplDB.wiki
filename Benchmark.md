@@ -22,3 +22,10 @@ The test filled a database with 100M entries, mapping 16 byte keys to 100 byte v
 | 32             | LMDB: 512<br>Tupl: 730<br>Tupl no txn: 809 | LMDB: 31560<br>Tupl: 26932<br>Tupl no txn: 28732 |
 | 64             | LMDB: 212<br>Tupl: 332<br>Tupl no txn: 365 | LMDB: 34589<br>Tupl: 27423<br>Tupl no txn: 28382 |
 
+The Tupl tests were run with transactional operations and again without. The non-transactional test is closer to how LMDB behaves. Overall, LMDB is a bit faster for reads, but Tupl is faster for writes. The higher write rate might have slowed down reads a bit, by introducing more I/O operations to contend with.
+
+It should be noted that LMDB is not a good replacement for Tupl. LMDB doesn't offer any safety guarantees when configured without explicit file system sync'ng. The benchmark ran in the fastest mode, which is not resilient against machine crashes. This can result in undefined database corruption. This does not happen with Tupl, even when transactions aren't used.
+
+It should also be noted that the LMDB benchmark results suggest that some database engines were not configured to behave most like LMDB. BDB in particular appears to be running in the default "SYNC" mode, which offers the best durability but the worst performance.
+
+
