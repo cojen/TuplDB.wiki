@@ -1,3 +1,7 @@
+## Q: What durability guarantees does Tupl offer?
+
+A: Tupl follows a copy-on-write design, with periodic checkpoints. This ensures that the database will not become corrupt due to an unexpected crash or power failure. All changes made up to the last checkpoint are guaranteed to be durable, as well as everything recovered from the redo log. The [DurabilityMode](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DurabilityMode.html) controls how changes are written to the redo log.
+
 ## Q: How can I perform bulk record insertion into an index?
 
 A: Records should be ordered by key, and then use the `findNearby` method as follows:
