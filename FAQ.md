@@ -4,7 +4,7 @@ A: Tupl follows a copy-on-write design, with periodic checkpoints. This ensures 
 
 ## Q: How can I perform bulk record insertion into an index?
 
-A: Records should be ordered by key, and then use the `findNearby` method as follows:
+A: Records should be ordered by key, and then use the [findNearby] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby%28byte[]%29) method as follows:
 
     Index ix = ...
     // For best performance, inserts are non-transactional.
