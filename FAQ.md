@@ -4,7 +4,7 @@ A: Tupl follows a copy-on-write design, with periodic checkpoints. This ensures 
 
 ## Q: How can I perform non-transactional writes?
 
-A: Pass [Transaction.BOGUS] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Transaction.html#BOGUS) to any parameter that accepts a Transaction instance. Passing null is not the same &mdash; it specifies an auto-commit transaction, which generates redo log entries. Non-transactional writes can be safely performed without risking database corruption, but checkpoints are required for the writes to become durable.
+A: Pass [Transaction.BOGUS] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Transaction.html#BOGUS) to any parameter that accepts a Transaction instance. Passing null is not the same &mdash; it specifies an auto-commit transaction, which generates redo log entries. Non-transactional writes can be safely performed without risking database corruption, but checkpoints are required for the writes to become durable. By default, checkpoints are performed automatically every 1 to 60 seconds.
 
 ## Q: How can I perform bulk record insertion into an index?
 
