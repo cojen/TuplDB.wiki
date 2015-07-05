@@ -6,6 +6,14 @@ A: Tupl follows a copy-on-write design, with periodic checkpoints. This ensures 
 
 A: Pass [Transaction.BOGUS] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Transaction.html#BOGUS) to any parameter that accepts a Transaction instance. Passing null is not the same &mdash; it specifies an auto-commit transaction, which generates redo log entries. Non-transactional writes can be safely performed without risking database corruption, but checkpoints are required for the writes to become durable. By default, checkpoints are performed automatically every 1 to 60 seconds.
 
+## Q: Why does Tupl not suffer from garbage collection issues?
+
+Generational garbage collectors work best at collecting objects which have a very short lifetime. Objects which reach the old generation should be retained as long as possible, to avoid expensive full collections. When the old generation is collected, the cost can be reduced if the number of objects visited is minimized. Tupl exploits this behavior by recycling objects as much as possible, all of which reside in the old generation. The design favors multipurpose objects over specialization, which makes recycling more effective.
+
+Tupl's cache is primarily backed by a set of Nodes pointing to byte arrays, all of which are recycled. Nodes are recycled for use by b-trees, undo logs, free lists, and large values. The Nodes are not specialized through subclassing, since this would prevent effective recycling. The byte arrays are "pages" of uniform size, and so no special allocation logic or compaction is required for handling them.
+
+All the data structures for managing Nodes and pages also rely exclusively on long-lived objects. An "intrusive" design is used, in which the Nodes themselves participate in the collections. They manage their own hash collision chains and linked list references. The use of standard Java collections would cause internal entry objects to be created, which don't fit the usual pattern favored by generational collectors.
+
 ## Q: How can I perform bulk record insertion into an index?
 
 A: Records should be ordered by key, and then use the [`findNearby`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby%28byte[]%29) method as follows:
