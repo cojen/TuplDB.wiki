@@ -14,6 +14,10 @@ Tupl's cache is primarily backed by a set of Nodes pointing to byte arrays, all 
 
 All the data structures for managing Nodes and pages also rely exclusively on long-lived objects. An "intrusive" design is used, in which the Nodes themselves participate in the collections. They manage their own hash collision chains and linked list references. The use of standard Java collections would cause internal entry objects to be created, which don't fit the usual pattern favored by generational collectors.
 
+## Q: Can a very large cache still cause garbage collection issues?
+
+Unfortunately, yes. Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. An application might see issues with a cache size larger than 8GB. Garbage collector tuning is required to eliminate pauses. Very large caches in the 100GB range can be supported more easily with the experimental direct page access variant. The PageAccessTransformer rewrites Tupl to use the "Unsafe" class, allocating pages outside the Java heap.
+
 ## Q: How can I perform bulk record insertion into an index?
 
 A: Records should be ordered by key, and then use the [`findNearby`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby%28byte[]%29) method as follows:
