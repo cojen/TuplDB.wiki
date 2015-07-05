@@ -16,7 +16,7 @@ All the data structures for managing Nodes and pages also rely exclusively on lo
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Unfortunately, yes. Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. An application might see issues with a cache size larger than 8GB. Garbage collector tuning is required to eliminate pauses. Very large caches in the 100GB range can be supported more easily with the experimental direct page access variant. The PageAccessTransformer rewrites Tupl to use the "Unsafe" class, allocating pages outside the Java heap.
+Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. An application might see issues with a cache size larger than 8GB, and so garbage collector tuning is required to eliminate pauses. Very large caches in the 100GB range can be supported more easily with the experimental direct page access variant. The PageAccessTransformer rewrites Tupl to use the "Unsafe" class, allocating pages outside the Java heap.
 
 ## Q: How can I perform bulk record insertion into an index?
 
