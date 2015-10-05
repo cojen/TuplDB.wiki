@@ -9,6 +9,8 @@ $ ls ~/.gnupg/
 gpg.conf	pubring.gpg	secring.gpg	trustdb.gpg
 ```
 
+> On Windows: C:\Users\\&lt;username&gt;\AppData\Roaming\gnupg
+
 Also you need to modify your ``~/.m2/settings.xml`` a bit. This is important as it tells release plugin that you're going to release this to ``ossrh`` repository (note, that ossrh is also referenced in ``pom.xml``).
 
 This is how it can look like (I'm copying mine with asterisks instead of passwords):
