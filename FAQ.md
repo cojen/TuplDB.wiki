@@ -8,7 +8,7 @@ Pass [Transaction.BOGUS] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Tra
 
 ## Q: How can I perform bulk record insertion into an index?
 
-Records should be ordered by key, and then use the [`findNearby`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby%28byte[]%29) method as follows:
+Records should be ordered by key, and then use the [`findNearby`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby-byte:A-) method as follows:
 
     Index ix = ...
     // For best performance, inserts are non-transactional.
@@ -26,7 +26,7 @@ Records should be ordered by key, and then use the [`findNearby`] (http://cojen.
     // Ensure that all non-transactional changes are committed.
     db.checkpoint();
 
-By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#find%28byte[]%29) method should be used instead, but it will perform much more slowly than with ordered records.
+By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#find-byte:A-) method should be used instead, but it will perform much more slowly than with ordered records.
 
 ## Q: Why does Tupl not suffer from garbage collection issues?
 
@@ -38,4 +38,4 @@ All the data structures for managing Nodes and pages also rely exclusively on lo
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. An application might see issues with a cache size larger than 8GB, and so garbage collector tuning is required to eliminate pauses. Very large caches in the 100GB range can be supported more easily with the experimental direct page access variant. The PageAccessTransformer rewrites Tupl to use the "Unsafe" class, allocating pages outside the Java heap. Alternatively, a [secondary cache](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#secondaryCacheSize%28long%29) can be configured to use off-heap memory.
+Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. An application might see issues with a cache size larger than 8GB, and so garbage collector tuning is required to eliminate pauses. Very large caches in the 100GB range can be supported more easily with the experimental direct page access variant. The PageAccessTransformer rewrites Tupl to use the "Unsafe" class, allocating pages outside the Java heap. Alternatively, a [secondary cache](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#secondaryCacheSize-long-) can be configured to use off-heap memory.
