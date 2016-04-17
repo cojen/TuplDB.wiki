@@ -44,7 +44,7 @@ Without the direct page access mode, garbage collection pauses might be an issue
 
 ## Q: When does the cache size increase?
 
-When the configured minimum cache size is lower than the maximum size, the cache will grow only to prevent eviction of dirty pages. If only read operations are performed, then the cache typically stays at the minimum size. Dirty pages accumulate as changes are made in between checkpoints, and so the cache will grow more with a high change rate. For non-durable databases, the cache always grows as the database grows.
+When the configured minimum cache size is lower than the maximum size, the cache will grow only to prevent eviction of dirty pages. If only read operations are performed on the database, then the cache typically stays at the minimum size. Dirty pages accumulate as changes are made in between checkpoints, and so the cache will grow more with a high change rate. For non-durable databases, the cache always grows as the database grows.
 
 When only the minimum cache size is configured, the maximum size is set to match. This is the preferred setting in most cases, because it offers more predictable behavior. Configuring only the maximum size is suitable for non-durable databases, or for running unit tests against temporary databases.
 
