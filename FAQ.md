@@ -38,7 +38,7 @@ All the data structures for managing Nodes and pages also rely exclusively on lo
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#directPageAccess-boolean-) takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it. Cache sizes in the 100GB range work well in this mode, and the "parallel" collector is recommended over the "G1" collector.
+Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#directPageAccess-boolean-) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it. Cache sizes in the 100GB range work well in this mode, and the "parallel" collector is recommended over the "G1" collector.
 
 Without the direct page access mode, garbage collection pauses might be an issue for caches larger than 8GB. Use of the "G1" collector reduces the pause times, at the expense of overall throughput. A [secondary cache](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#secondaryCacheSize-long-) can be configured to expand the cache size without incurring garbage collection overhead. If necessary, the secondary cache can also be enabled for use with the direct page access mode.
 
