@@ -48,3 +48,9 @@ When the configured minimum cache size is less than the maximum size, the cache 
 
 When only the minimum cache size is configured, the maximum size is set to match. This is the preferred setting in most cases, because it offers more predictable behavior. Configuring only the maximum size is suitable for non-durable databases, or for running unit tests against temporary databases.
 
+## Q: Why is write performance sometimes erratic?
+
+Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#dataFiles-java.io.File...-) the data file, which can significantly improve write concurrency.
+
+
+
