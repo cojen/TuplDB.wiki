@@ -1,14 +1,14 @@
 ## Q: What durability guarantees does Tupl offer?
 
-Tupl follows a copy-on-write design, with periodic checkpoints. This ensures that the database will not become corrupt due to an unexpected crash or power failure. All changes made up to the last checkpoint are guaranteed to be durable, as well as everything recovered from the redo log. The [DurabilityMode](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DurabilityMode.html) controls how changes are written to the redo log.
+Tupl follows a copy-on-write design, with periodic checkpoints. This ensures that the database will not become corrupt due to an unexpected crash or power failure. All changes made up to the last checkpoint are guaranteed to be durable, as well as everything recovered from the redo log. The [DurabilityMode](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DurabilityMode.html) controls how changes are written to the redo log.
 
 ## Q: How can I perform non-transactional writes?
 
-Pass [Transaction.BOGUS] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Transaction.html#BOGUS) to any parameter that accepts a Transaction instance. Passing null is not the same &mdash; it specifies an auto-commit transaction, which generates redo log entries. Non-transactional writes can be safely performed without risking database corruption, but checkpoints are required for the writes to become durable. By default, checkpoints are performed automatically every 1 to 60 seconds.
+Pass [Transaction.BOGUS] (https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Transaction.html#BOGUS) to any parameter that accepts a Transaction instance. Passing null is not the same &mdash; it specifies an auto-commit transaction, which generates redo log entries. Non-transactional writes can be safely performed without risking database corruption, but checkpoints are required for the writes to become durable. By default, checkpoints are performed automatically every 1 to 60 seconds.
 
 ## Q: How can I perform bulk record insertion into an index?
 
-Records should be ordered by key, and then use the [`findNearby`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby-byte:A-) method as follows:
+Records should be ordered by key, and then use the [`findNearby`] (https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby-byte:A-) method as follows:
 
     Index ix = ...
     // For best performance, inserts are non-transactional.
@@ -26,7 +26,7 @@ Records should be ordered by key, and then use the [`findNearby`] (http://cojen.
     // Ensure that all non-transactional changes are committed.
     db.checkpoint();
 
-By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`] (http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#find-byte:A-) method should be used instead, but it will perform much more slowly than with ordered records.
+By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`] (https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#find-byte:A-) method should be used instead, but it will perform much more slowly than with ordered records.
 
 ## Q: Why does Tupl not suffer from garbage collection issues?
 
@@ -38,9 +38,9 @@ All the data structures for managing Nodes and pages also rely exclusively on lo
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#directPageAccess-boolean-) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it. Cache sizes in the 100GB range work well in this mode, and the "parallel" collector is recommended over the "G1" collector.
+Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#directPageAccess-boolean-) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it. Cache sizes in the 100GB range work well in this mode, and the "parallel" collector is recommended over the "G1" collector.
 
-Without the direct page access mode, garbage collection pauses might be an issue for caches larger than 8GB. Use of the "G1" collector reduces the pause times, at the expense of overall throughput. A [secondary cache](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#secondaryCacheSize-long-) can be configured to expand the cache size without incurring garbage collection overhead. If necessary, the secondary cache can also be enabled for use with the direct page access mode.
+Without the direct page access mode, garbage collection pauses might be an issue for caches larger than 8GB. Use of the "G1" collector reduces the pause times, at the expense of overall throughput. A [secondary cache](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#secondaryCacheSize-long-) can be configured to expand the cache size without incurring garbage collection overhead. If necessary, the secondary cache can also be enabled for use with the direct page access mode.
 
 ## Q: When does the cache size increase?
 
@@ -50,7 +50,7 @@ When only the minimum cache size is configured, the maximum size is set to match
 
 ## Q: Why is write performance sometimes erratic?
 
-Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](http://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#dataFiles-java.io.File...-) the data file, and this can significantly improve write concurrency.
+Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#dataFiles-java.io.File...-) the data file, and this can significantly improve write concurrency.
 
 
 
