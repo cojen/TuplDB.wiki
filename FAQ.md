@@ -42,6 +42,11 @@ Although Tupl's design minimizes garbage collection issues, it cannot fully prev
 
 Without the direct page access mode, garbage collection pauses might be an issue for caches larger than 8GB. Use of the "G1" collector reduces the pause times, at the expense of overall throughput. A [secondary cache](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#secondaryCacheSize-long-) can be configured to expand the cache size without incurring garbage collection overhead. If necessary, the secondary cache can also be enabled for use with the direct page access mode.
 
+Other tips for improving performance with large caches:
+
+* -XX+UseCondCardMark  -- Reduce CPU cache pollution. https://blogs.oracle.com/dave/entry/false_sharing_induced_by_card
+* -XX:+PerfDisableSharedMem  -- Disable mapped file which can create GC pauses. http://www.evanjones.ca/jvm-mmap-pause.html
+
 ## Q: When does the cache size increase?
 
 When the configured minimum cache size is less than the maximum size, the cache will grow only to prevent eviction of dirty pages. If only read operations are performed on the database, then the cache typically stays at the minimum size. Dirty pages accumulate as changes are made in between checkpoints, and so the cache will grow more with a high change rate. For non-durable databases, the cache always grows as the database grows.
