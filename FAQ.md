@@ -55,6 +55,8 @@ When only the minimum cache size is configured, the maximum size is set to match
 
 ## Q: Why is write performance sometimes erratic?
 
-Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#dataFiles-java.io.File...-) the data file, and this can significantly improve write concurrency. This technique is most effective on Windows.
+Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#dataFiles-java.io.File...-) the data file, and this can significantly improve write concurrency.
+
+This technique is most effective on Windows/NTFS. Older versions of Linux/EXT4 also benefited from this technique, but newer versions perform well without striping. Striping tends to hurt performance on newer versions.
 
 
