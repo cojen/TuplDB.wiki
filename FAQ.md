@@ -57,6 +57,8 @@ When only the minimum cache size is configured, the maximum size is set to match
 
 Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#dataFiles-java.io.File...-) the data file, and this can significantly improve write concurrency.
 
-This technique is most effective on Windows/NTFS. Older versions of Linux/EXT4 also benefited from this technique, but newer versions perform well without striping. In some cases, striping tends to hurt performance. For best throughput and performance consistency, use a block device directly and bypass the file system. Linux/XFS tends to perform more consistently than Linux/EXT4, although write stalls up to a minute were observed in one test. From dmesg: "possible memory allocation deadlock size 313808 in kmem_alloc (mode:0x2400240)"
+This technique is most effective on Windows/NTFS. Older versions of Linux/EXT4 also benefited from the striping technique, but newer versions perform well without striping. In some cases, striping tends to hurt performance. For best throughput and performance consistency, use a block device directly and bypass the file system.
+
+Linux/XFS tends to perform more consistently than EXT4, although write stalls up to a minute were observed in one test. From dmesg: "possible memory allocation deadlock size 313808 in kmem_alloc (mode:0x2400240)".  Throughput appears to be about 15% better with EXT4. BTRFS tends to perform quite poorly, with frequent stalls that last for several seconds. Striping the data file doesn't improve performance.
 
 
