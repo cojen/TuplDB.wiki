@@ -59,6 +59,6 @@ Write performance can dip when automatic checkpoints run, which forcibly flush a
 
 This technique is most effective on Windows/NTFS. Older versions of Linux/EXT4 also benefited from the striping technique, but newer versions perform well without striping. In some cases, striping tends to hurt performance. For best throughput and performance consistency, use a block device directly and bypass the file system.
 
-Linux/XFS tends to perform more consistently than EXT4, although write stalls up to a minute were observed in one test. From dmesg: "possible memory allocation deadlock size 313808 in kmem_alloc (mode:0x2400240)".  Throughput appears to be about 15% better with EXT4. BTRFS tends to perform quite poorly, with frequent stalls that last for several seconds. Striping the data file doesn't improve performance.
+Linux/XFS tends to perform more consistently than EXT4, although write stalls up to a minute were observed in one test. From dmesg: "possible memory allocation deadlock size 313808 in kmem_alloc (mode:0x2400240)".  Throughput appears to be about 15% better when using EXT4. And BTRFS tends to perform quite poorly, with frequent stalls that last for several seconds. Striping the data file doesn't improve BTRFS performance.
 
 
