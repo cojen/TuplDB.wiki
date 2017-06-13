@@ -61,4 +61,5 @@ This technique is most effective on Windows/NTFS. Older versions of Linux/EXT4 a
 
 Linux/XFS tends to perform more consistently than EXT4, although write stalls up to a minute were observed in one test. From dmesg: "possible memory allocation deadlock size 313808 in kmem_alloc (mode:0x2400240)".  Throughput appears to be about 15% better when using EXT4. And BTRFS tends to perform quite poorly, with frequent stalls that last for several seconds. Striping the data file doesn't improve BTRFS performance.
 
+Linux/F2FS appears to be the best file system to use, but only when the data file is striped. In one test, striping into eight separate files yielded a 2.2x throughput improvement over EXT4.
 
