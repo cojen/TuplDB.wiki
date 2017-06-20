@@ -71,7 +71,7 @@ Neither JVM failure, OS crash, or power failures can corrupt the store. If a wea
 ### Is Tupl using pessimistic locking, or is there some MVCC algorithm in place?
 Tupl only supports pessimistic locking. It's possible to implement read-only snapshots without major changes, but fully optimistic transactions would be difficult. Some of its capabilities can be achieved by setting the transaction lock timeout to zero, however.
 
-## Q: What are the maximum key and and value sizes?
+## Q: What are the maximum key and value sizes?
 Keys and values can be as large as 2GiB. Super large keys aren't recommended, since they're not optimized. Keys less than about 2000 bytes are optimized. At some point the maximum value size will be extended, by adding a "blob" API. The store itself internally allows values to be as large as 1EiB (with the default page size).
 
 ## Q: Does Tupl require that the entire store fit into RAM?
