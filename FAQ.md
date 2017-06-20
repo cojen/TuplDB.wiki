@@ -73,3 +73,9 @@ Tupl only supports pessimistic locking. It's possible to implement read-only sna
 
 ## Q: What are the maximum key and and value sizes?
 Keys and values can be as large as 2GiB. Super large keys aren't recommended, since they're not optimized. Keys less than about 2000 bytes are optimized. At some point the maximum value size will be extended, by adding a "blob" API. The store itself internally allows values to be as large as 1EiB (with the default page size).
+
+## Q: Does Tupl require that the entire store fit into RAM?
+No. Pages are evicted as required, selecting the least recently used ones first. Always choose a large cache size for best performance.
+
+## Q: Is the initial startup time of a Tupl instance dependent on the size of the database? 
+Tupl startup time is influenced by redo log recovery time and the cache size. If a lot of changes were written to the redo log before a checkpoint was issued, then all those operations need to be replayed when the database is opened again. This cost can be reduced by enabling a [cache primer](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DatabaseConfig.html#cachePriming-boolean-), which pre-fetches pages before replaying the redo log. When a very large cache (>10GiB) is configured, it can take a few seconds for the pages to be allocated by the operating system itself. Installing an EventListener/EventPrinter reveals how long each step takes.
