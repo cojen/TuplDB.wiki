@@ -63,3 +63,12 @@ Linux/XFS tends to perform more consistently than EXT4, although write stalls up
 
 Linux/F2FS appears to be the best file system to use, but only when the data file is striped. In one test, striping into eight separate files yielded a 2.2x throughput improvement over EXT4. Amazingly, F2FS outperformed a raw block device by about 1.2x. By [preallocating](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Database.html#preallocate-long-) space to match the block device size, writes appear more sequential to the SSD and then performance to a raw block device matches that of F2FS.
 
+## Q: How ACID are Tupl transactions?
+### What is the maximum supported isolation level?
+Isolation levels are selected with the [LockMode](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/LockMode.html) enum. Note the lack of serializable or snapshot isolation.
+### Are writes atomic and durable, i.e. what happens if the JVM is shut down during a commit (power loss, process killed, ...)? Will this corrupt the store?
+Neither JVM failure, OS crash, or power failures can corrupt the store. If a weak [DurabilityMode](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/DurabilityMode.html) is used, then recent transactions might rollback. Atomicity isn't compromised.
+### Is Tupl using pessimistic locking, or is there some MVCC algorithm in place?
+Tupl only supports pessimistic locking. It's possible to implement read-only snapshots without major changes, but fully optimistic transactions would be difficult. Some of its capabilities can be achieved by setting the transaction lock timeout to zero, however.
+
+
