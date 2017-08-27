@@ -63,6 +63,8 @@ Linux/XFS tends to perform more consistently than EXT4, although write stalls up
 
 Linux/F2FS appears to be the best file system to use, but only when the data file is striped. In one test, striping into eight separate files yielded a 2.2x throughput improvement over EXT4. Amazingly, F2FS outperformed a raw block device by about 1.2x. By [preallocating](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Database.html#preallocate-long-) space to match the block device size, writes appear more sequential to the SSD and then performance to a raw block device matches that of F2FS.
 
+Unfortunately, F2FS only tends to perform well on a freshly formatted file system. Sometimes writes to the database file hang, even when new. In long haul tests, write performance plummets, down to a rate much lower than EXT4. EXT4 offers the best overall performance, over a wide range of workloads. It's likely the best choice to use in most circumstances.
+
 ## Q: How ACID are Tupl transactions?
 ### What is the maximum supported isolation level?
 Isolation levels are selected with the [LockMode](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/LockMode.html) enum. Note the lack of serializable or snapshot isolation.
