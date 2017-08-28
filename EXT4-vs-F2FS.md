@@ -1,0 +1,5 @@
+Here's a simple performance comparison between EXT4 and F2FS. Before each test, the file system was freshly formatted. The test inserted random keys into the database, using 16 threads. Key: 8 bytes, Value: 0 bytes, RAM: 16GB, Storage: Samsung 960 Pro 512GB.
+
+![EXT4 vs F2FS](http://tupl.cojen.org/ext4_vs_f2fs.png)
+
+The first kink in the graph at about 1 billion records is when RAM was exhausted. For several hours F2FS outpaced EXT4, but something odd happens at 2.75 billion records. F2FS performance drops quite a bit and never recovers. Perhaps the file system needed to do aggressive cleanup that wasn't necessary when it was freshly created?
