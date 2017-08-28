@@ -5,6 +5,7 @@ Here's a simple performance comparison between EXT4 and F2FS. Before each test, 
 * Value: 0 bytes
 * RAM: 16GB
 * Storage: Samsung 960 Pro 512GB
+* Kernel: 4.10.0-33
 
 ![EXT4 vs F2FS](http://tupl.cojen.org/ext4_vs_f2fs.png)
 
