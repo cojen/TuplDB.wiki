@@ -1,4 +1,4 @@
-Here's a simple performance comparison between EXT4 and F2FS. Before each test, the file system was freshly formatted. The test inserted random keys into a new database, as quickly as possible, with no transactions.
+Here's a simple performance comparison between EXT4 and F2FS. Before each test, the file system was freshly formatted. The test inserted random keys into a new database, as quickly as possible, with no transactions. The file wasn't striped.
 
 * Threads: 16
 * Key: 8 bytes
