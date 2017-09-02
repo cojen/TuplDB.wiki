@@ -14,3 +14,5 @@ The first kink in the graph at about 1 billion records is when RAM was exhausted
 The next picture compares EXT4 performance to three tests runs against a raw block device. It looks like EXT4 outperforms a raw block device, but the first block device test started out much faster. The second and third block device test runs perform nearly the same, and both are slower than the first block device test run. The likely cause of the slowdown is SSD trim command, which wasn't run before any of the block device test runs. So the SSD got slower over time as it had to perform more cleanup tasks, but it stabilized.
 
 ![EXT4 vs Block Device](http://tupl.cojen.org/ext4_vs_blockdev.png)
+
+Note that the third block device test run stops sooner, which was intentional. It makes it easier to see the performance overlap with the second test run.
