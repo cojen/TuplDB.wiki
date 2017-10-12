@@ -55,14 +55,14 @@ Additional members must be configured with one or more "seeds". Once joined, the
 
 ```java
 // Add the known primordial member as a seed.
-replConfig.addSeed("leaderhost", port);
+replConfig.addSeed("firsthost", port);
 ```
 
 ```
-INFO: REPLICATION: Remote member added: leaderhost:3001, NORMAL
+INFO: REPLICATION: Remote member added: firsthost:3001, NORMAL
 INFO: REPLICATION: Local member added: OBSERVER
-INFO: REPLICATION: Receiving snapshot: 3,371,008 bytes from leaderhost:3001
-INFO: REPLICATION: Remote member is the leader: leaderhost:3001, newTerm=1
+INFO: REPLICATION: Receiving snapshot: 3,371,008 bytes from firsthost:3001
+INFO: REPLICATION: Remote member is the leader: firsthost:3001, newTerm=1
 INFO: CACHE_INIT: Initializing 239694 cached nodes
 INFO: CACHE_INIT: Cache initialization completed in 0.268 seconds
 INFO: RECOVERY: Database recovery begin
