@@ -47,12 +47,9 @@ INFO: REPLICATION: Local member is the leader: newTerm=1, index=0
 
 Instead of the usual "redo" log files, "repl" files are created in the base directory:
 
-* /var/lib/tupl/myapp.db – primary data file
-* /var/lib/tupl/myapp.info – text file describing the database configuration
-* /var/lib/tupl/myapp.lock – lock file to ensure that at most one process can have the database open
-* **/var/lib/tupl/myapp.repl.1.0.0** - first replication log file: term 1, index 0, prev term 0.
-* **/var/lib/tupl/myapp.repl.group** - text file containing group membership
-* **/var/lib/tupl/myapp.repl.md** - binary replication metadata file
+* /var/lib/tupl/myapp.repl.1.0.0 - first replication log file: term 1, index 0, prev term 0.
+* /var/lib/tupl/myapp.repl.group - text file containing group membership
+* /var/lib/tupl/myapp.repl.md - binary replication metadata file
 
 Additional members must be configured with one or more "seeds". Once joined, the seeds aren't necessary.
 
