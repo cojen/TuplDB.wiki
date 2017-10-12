@@ -7,7 +7,7 @@ Tupl's built-in replication subsystem is a single-master, [Raft-based](https://r
 To create a database with replication support, a [`ReplicatorConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/ReplicatorConfig.html) object must be filled in:
 
 ```java
-// Unique identifier to identify the replication group, to
+// Unique identifier for the replication group, to
 // guard against accidental cross-group pollution.
 long groupToken = ...
 
