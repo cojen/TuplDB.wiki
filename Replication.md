@@ -20,7 +20,7 @@ ReplicatorConfig replConfig = new ReplicatorConfig()
     .localPort(localPort);
 ```
 
-The pass the replication config to the usual [`DatabaseConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/DatabaseConfig.html) object, and open the database:
+Then pass the replication config to the usual [`DatabaseConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/DatabaseConfig.html) object, and open the database:
 
 ```java
 DatabaseConfig dbConfig = ...
