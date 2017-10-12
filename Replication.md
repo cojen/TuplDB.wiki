@@ -1,8 +1,4 @@
-Tupl's built-in replication subsystem is a single-master, [Raft-based](https://raft.github.io/) design, with a few key differences (explained later):
-
-* Not strictly durable except during elections and membership changes.
-* Native data processing is stream-oriented, not message-oriented.
-* Data replication burden is shared by all group members.
+Tupl's built-in replication subsystem is a single-master, [Raft-based](https://raft.github.io/) design, with a few key differences explained later.
 
 To create a database with replication support, a [`ReplicatorConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/ReplicatorConfig.html) object must be filled in:
 
@@ -74,6 +70,10 @@ INFO: REPLICATION: Local member role changed: OBSERVER to NORMAL
 Only the leader can succeed in writing to the database. Writing to a replica causes an [`UnmodifableReplicaException`](http://tupl.cojen.org/javadoc/org/cojen/tupl/UnmodifiableReplicaException.html) to be thrown, rolling back the transaction.
 
 # Differences from Raft
+
+* Not strictly durable except during elections and membership changes.
+* Native data processing is stream-oriented, not message-oriented.
+* Data replication burden is shared by all group members.
 
 Raft requires that all changes must be durable before they are replicated. This ensures that when consensus is reached, a majority of hosts would need to completely fail for a change to potentially roll back. Tupl's replication system by default only requires that a majority have reached consensus in volatile-memory only. If a majority of hosts are restarted within a short period of time (a few seconds), some committed changes might roll back. The trade-off is an increase in performance, by an order of magnitude. Changes become truly durable following a checkpoint or a [`sync`](http://tupl.cojen.org/javadoc/org/cojen/tupl/Database.html#sync--), and checkpoints run automatically once a second by default.
 
