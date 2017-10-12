@@ -10,6 +10,7 @@ Pass [Transaction.BOGUS](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Tra
 
 Records should be ordered by key, and then use the [`findNearby`](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#findNearby-byte:A-) method as follows:
 
+```java
     Index ix = ...
     // For best performance, inserts are non-transactional.
     Cursor fill = ix.newCursor(Transaction.BOGUS);
@@ -25,6 +26,7 @@ Records should be ordered by key, and then use the [`findNearby`](https://cojen.
     }
     // Ensure that all non-transactional changes are committed.
     db.checkpoint();
+```
 
 By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#find-byte:A-) method should be used instead, but it will perform much more slowly than with ordered records.
 
