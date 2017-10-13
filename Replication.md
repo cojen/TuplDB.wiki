@@ -45,7 +45,7 @@ Instead of the usual "redo" log files, "repl" files are created in the base dire
 * /var/lib/tupl/myapp.repl.group - text file containing group membership
 * /var/lib/tupl/myapp.repl.md - binary replication metadata file
 
-Additional members must be configured with one or more "seeds". Once joined, the seeds aren't necessary.
+Additional members must be configured with one or more "seeds". Once joined, the seeds aren't necessary anymore.
 
 ```java
 // Add the known primordial member as a seed.
