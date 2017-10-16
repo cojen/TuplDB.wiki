@@ -6,7 +6,7 @@ Tupl's built-in replication subsystem is a single-master, [Raft-based](https://r
 long groupToken = ...
 
 // Local socket port to listen on.
-int localPort = ...
+int localPort = 4501;
 
 // Replication configuration for the primordial group member.
 ReplicatorConfig replConfig = new ReplicatorConfig()
@@ -53,10 +53,10 @@ replConfig.addSeed("firsthost", port);
 ```
 
 ```
-INFO: REPLICATION: Remote member added: firsthost:3001, NORMAL
+INFO: REPLICATION: Remote member added: firsthost:4501, NORMAL
 INFO: REPLICATION: Local member added: OBSERVER
-INFO: REPLICATION: Receiving snapshot: 3,371,008 bytes from firsthost:3001
-INFO: REPLICATION: Remote member is the leader: firsthost:3001, newTerm=1
+INFO: REPLICATION: Receiving snapshot: 3,371,008 bytes from firsthost:4501
+INFO: REPLICATION: Remote member is the leader: firsthost:4501, newTerm=1
 INFO: CACHE_INIT: Initializing 239694 cached nodes
 INFO: CACHE_INIT: Cache initialization completed in 0.268 seconds
 INFO: RECOVERY: Database recovery begin
