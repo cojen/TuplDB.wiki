@@ -1,4 +1,4 @@
-Tupl's built-in replication subsystem is a single-master, [Raft-based](https://raft.github.io/) design, with a few key differences explained later. To create a database with replication support, a [`ReplicatorConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/ReplicatorConfig.html) object must be filled in:
+Tupl's built-in replication subsystem is a single-master, [Raft-based](https://raft.github.io/) design, with a few key differences explained [later](#differences-from-raft). To create a database with replication support, a [`ReplicatorConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/ReplicatorConfig.html) object must be filled in:
 
 ```java
 // Semi-unique identifier for the replication group, to
