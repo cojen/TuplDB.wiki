@@ -36,7 +36,7 @@ INFO: CACHE_INIT: Initializing 239694 cached nodes
 INFO: CACHE_INIT: Cache initialization completed in 0.218 seconds
 INFO: RECOVERY: Database recovery begin
 INFO: RECOVERY: Recovery completed in 0.024 seconds
-INFO: REPLICATION: Local member is the leader: newTerm=1, index=0
+INFO: REPLICATION: Local member is the leader: term=1, index=0
 ```
 
 Instead of the usual "redo" log files, "repl" files are created in the base directory:
@@ -56,7 +56,7 @@ replConfig.addSeed("firsthost", port);
 INFO: REPLICATION: Remote member added: firsthost:4501, NORMAL
 INFO: REPLICATION: Local member added: OBSERVER
 INFO: REPLICATION: Receiving snapshot: 3,371,008 bytes from firsthost:4501
-INFO: REPLICATION: Remote member is the leader: firsthost:4501, newTerm=1
+INFO: REPLICATION: Remote member is the leader: firsthost:4501, term=1
 INFO: CACHE_INIT: Initializing 239694 cached nodes
 INFO: CACHE_INIT: Cache initialization completed in 0.268 seconds
 INFO: RECOVERY: Database recovery begin
