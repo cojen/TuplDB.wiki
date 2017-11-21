@@ -5,6 +5,7 @@ Here's a simple Tupl performance comparison between EXT4 and F2FS. The test inse
 * Value: 0 bytes
 * RAM: 16GB
 * Storage: Samsung 960 Pro 512GB
+* CPU: Ryzen 7 1700
 * Kernel: 4.10.0-33
 
 ![EXT4 vs F2FS](http://tupl.cojen.org/ext4_vs_f2fs.png)
