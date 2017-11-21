@@ -4,6 +4,7 @@ I wanted to see what kind of performance I could achieve with Tupl on the new Op
 * Value: 0 bytes
 * RAM: 16GB
 * Storage: Intel Optane SSD 900P 480GB
+* CPU: Ryzen 7 1700
 * Kernel: 4.10.0-38
 
 ![Optane performance](http://tupl.cojen.org/optane-tupl-perf.png)
