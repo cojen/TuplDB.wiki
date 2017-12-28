@@ -67,6 +67,10 @@ INFO: REPLICATION: Local member role changed: OBSERVER to NORMAL
 
 Only the leader can succeed in writing to the database. Writing to a replica causes an [`UnmodifableReplicaException`](http://tupl.cojen.org/javadoc/org/cojen/tupl/UnmodifiableReplicaException.html) to be thrown, rolling back the transaction.
 
+# Removing group members
+
+First deactivate the group member, and then run the [RemoveMember](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/RemoveMember.html) tool.
+
 # Differences from Raft
 
 * Not strictly durable except during elections and membership changes.
