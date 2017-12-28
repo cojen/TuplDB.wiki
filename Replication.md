@@ -81,7 +81,3 @@ Raft describes a replication log consisting of indexed variable-length messages.
 
 In Raft, all changes must flow from the leader, and in a strict sequential order. If a replica is missing any data, Raft requires that the leader backtrack one message at a time until the replica can get caught up. This approach is simple, although not terribly efficient. In Tupl, replicas discover that they're missing data, and then they request it from any available peers. In the meantime, any new messages arriving from the leader are accepted (out of order), but they aren't applied until after the gaps in the log are filled in.
 
-# Issues
-
-A few [issues](https://github.com/cojen/Tupl/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Areplication) must be resolved before replication is considered ready for release.
-
