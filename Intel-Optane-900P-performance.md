@@ -22,7 +22,7 @@ The maximum raw performance (not using Tupl) I was able to get with the Optane S
 
 ### Updates vs inserts
 
-The primary reason why performance is lower than expected is actually due to rebalancing. Before a b-tree node splits due to an insert, an attempt is made to shift some records to a neighboring node. This reduces the number of splits, and in turn reduces the overall storage overhead. The rebalancing activity reads and writes more nodes from the storage device than would otherwise be expected. A workload which is mostly doing updates should see higher performance. Here's a relatively boring chart which demonstrates this:
+The primary reason why performance is lower than expected is actually due to rebalancing. Before a b-tree node splits due to an insert, an attempt is made to shift some records to a neighboring node. This reduces the number of splits, and in turn reduces the overall storage overhead. The rebalancing activity reads and writes more nodes from the storage device than would otherwise be expected, and a workload which is mostly doing updates should see higher performance. Here's a relatively boring chart which demonstrates this:
 
 ![Upodate then insert](https://github.com/cojen/Tupl/blob/master/docs/update-then-insert.png)
 
