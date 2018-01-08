@@ -79,7 +79,7 @@ Neither JVM failure, OS crash, or power failures can corrupt the store. If a wea
 Tupl only supports pessimistic locking. It's possible to implement read-only snapshots without major changes, but fully optimistic transactions would be difficult. Some of its capabilities can be achieved by setting the transaction lock timeout to zero, however.
 
 ## Q: What are the maximum key and value sizes?
-Keys and values can be as large as 2GiB. Super large keys aren't recommended, since they're not optimized. Keys less than about 2000 bytes are optimized. At some point the maximum value size will be extended, by adding a "blob" API. The store itself internally allows values to be as large as 1EiB (with the default page size).
+Keys can be as large as 2GiB, and values can be as large as 1EiB (with the default page size of 4096 bytes). Super large keys aren't recommended, since they're not optimized. Keys which are smaller than half the page size are optimized, which is about 2000 bytes when using the default page size. Applications which require large keys might benefit from a larger page size, which can be as large as 65536 bytes.
 
 ## Q: Does Tupl require that the entire store fit into RAM?
 No. Pages are evicted as required, selecting the least recently used ones first. Always choose a large cache size for best performance.
