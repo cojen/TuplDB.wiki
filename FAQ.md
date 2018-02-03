@@ -30,6 +30,8 @@ Records should be ordered by key, and then use the [`findNearby`](https://cojen.
 
 By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#find-byte:A-) method should be used instead, but it will perform much more slowly than with ordered records.
 
+Consider using the [Sorter](http://tupl.cojen.org/javadoc/org/cojen/tupl/Database.html#newSorter-java.util.concurrent.Executor-) if the records aren't already ordered. Also see [Issue 91](https://github.com/cojen/Tupl/issues/91).
+
 ## Q: Why does Tupl not suffer from garbage collection issues?
 
 Generational garbage collectors work best at collecting objects which have a very short lifetime. Objects which reach the old generation should be retained as long as possible, to avoid expensive full collections. When the old generation is collected, the cost can be reduced if the number of objects visited is minimized. Tupl exploits this behavior by recycling objects as much as possible, all of which reside in the old generation. The design favors multipurpose objects over specialization, which makes recycling more effective.
