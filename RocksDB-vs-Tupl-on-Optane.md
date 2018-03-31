@@ -35,5 +35,3 @@ The next test is the same except the record size is doubled, to 256 bytes. The t
 RocksDB initially inserts at a faster rate, but Tupl overtakes it as the database gets larger. It seems that the crossover record size is about 250 bytes. Applications which are inserting records at least this large should always do better with Tupl than with RocksDB. The next test doubled the record size again, and the performance gap is much wider.
 
 ![](https://github.com/cojen/Tupl/blob/master/docs/optane-v500.svg)
-
-At some point I'll perform additional tests with a read-modify-write workload, to see what the crossover record size is. LSM trees generally perform worse than B-Trees with any kind of read workload.
