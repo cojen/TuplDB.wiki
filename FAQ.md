@@ -69,7 +69,7 @@ Linux/F2FS appears to be the best file system to use, but only when the data fil
 
 Unfortunately, F2FS only tends to perform well on a freshly formatted file system. Sometimes writes to the database file hang, even when new. In long haul tests, [write performance plummets](https://github.com/cojen/Tupl/wiki/EXT4-vs-F2FS), down to a rate much lower than EXT4. EXT4 offers the best overall performance, over a wide range of workloads. It's likely the best choice to use in most circumstances.
 
-
+EXT4 isn't perfect, and it might behave badly with NAND flash SSDs (the most common type). The EXT4 allocation strategy spreads writes around the entire drive, fully defeating the SSD's ability to pre-erase blocks for future writes. Frequent trimming might be essential. See also: [Block allocation strategies of various filesystems](http://www.ogris.de/blkalloc/)
 
 
 ## Q: How ACID are Tupl transactions?
