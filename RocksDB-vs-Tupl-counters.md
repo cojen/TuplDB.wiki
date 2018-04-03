@@ -12,4 +12,4 @@ With Tupl, the performance dips and speeds up as the operations shift from mostl
 
 With Tupl on the Optane drive (block device, direct I/O, redo to EXT4 partition), the test completed in 46.5 hours and performed 35.6 billion operations. For reference, the same test was run on a Samsung 960 Pro SSD, and it took 120 hours (5.0 days) to complete. RocksDB on the Optane drive took 360 hours (15.0 days) to complete the test. Overall, RocksDB performance was about 7.7 times slower than Tupl, when using the Optane drive.
 
-In the Tupl/Optane test, there's an odd performance dip and recovery in the 15 to 17 billion range. I don't know what could have caused this. I'll re-run the test to see if it emerges again.
+In the Tupl/Optane test, there's an odd performance dip and recovery in the 15 to 18 billion range. I don't know what could have caused this. On subsequent test runs, the initial performance is a bit lower, and then it picks up again at around the 11 billion mark. It's possible that the Optane drive performs some sort of background maintenance activity.
