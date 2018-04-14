@@ -36,4 +36,4 @@ RocksDB initially inserts at a faster rate, but Tupl overtakes it as the databas
 
 ![](https://github.com/cojen/Tupl/blob/master/docs/optane-v500.svg)
 
-Also see the [RocksDB vs Tupl counters](https://github.com/cojen/Tupl/wiki/RocksDB-vs-Tupl-counters) test.
+Also see the [RocksDB vs Tupl counters](https://github.com/cojen/Tupl/wiki/RocksDB-vs-Tupl-counters) test, and the [RocksDB vs Tupl on 960 Pro](https://github.com/cojen/Tupl/wiki/RocksDB-vs-Tupl-on-960-Pro) test
