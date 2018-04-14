@@ -12,7 +12,7 @@ Test test compares the performance of RockDB to Tupl, in the same fashion as the
 * Max bytes for level multiplier: 8
 * Block cache size: 8GiB
 
-For both the RocksDB and Tupl tests, 16 threads were inserting records in a random order, using an 8 byte key. RocksDB stored to the EXT4 file system, but Tupl was configured to write to the 960 Pro drive as a block device, using direct I/O. RocksDB doesn't have an option to write directly to the block device. The Tupl redo log does depend on a file system, and a smaller EXT4 partition was created on the 960 Pro drive for the redo logs.
+For both the RocksDB and Tupl tests, 16 threads were inserting records in a random order, using an 8 byte key. RocksDB stored to the EXT4 file system, but Tupl was configured to write to the 960 Pro drive as a block device, using direct I/O. RocksDB doesn't have an option to write directly to the block device. The Tupl redo log does depend on a file system, and a smaller EXT4 partition was created on the 960 Pro drive for the redo logs. Before running each test, the SSD was [trimmed](https://en.wikipedia.org/wiki/Trim_(computing)).
 
 * RAM: 16GB
 * Storage: Samsung 960 Pro 512GB
