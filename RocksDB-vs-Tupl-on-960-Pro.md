@@ -33,4 +33,4 @@ RocksDB initially inserts at a faster rate, but Tupl overtakes it as the databas
 
 ![](https://github.com/cojen/Tupl/blob/master/docs/960pro-v500.svg)
 
-Also see the [RocksDB vs Tupl counters](https://github.com/cojen/Tupl/wiki/RocksDB-vs-Tupl-counters) test, which compares Tupl on the 960 Pro to RocksDB on the much faster Optane drive. At this time, no counters test data exists for RocksDB on the 960 Pro, because the test would likely take at least three weeks to complete.
+Also see the [RocksDB vs Tupl counters](https://github.com/cojen/Tupl/wiki/RocksDB-vs-Tupl-counters) test, which compares Tupl on the 960 Pro to RocksDB on the much faster Optane drive.
