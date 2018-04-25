@@ -14,7 +14,7 @@ With Tupl on the Optane drive (block device, direct I/O, redo to EXT4 partition)
 
 In the Tupl/Optane test, there's an odd performance dip and recovery in the 15 to 18 billion range. I don't know what could have caused this. On subsequent test runs, the initial performance is a bit lower, and then it picks up again at around the 11 billion mark. It's possible that the Optane drive performs some sort of background maintenance activity.
 
-Another thing to note with RocksDB is that it doesn't really take advantage of the Optane drive. The next graph compares the earlier RocksDB/Optane data to the 960 Pro, although the test didn't run quite as long.
+Another thing to note with RocksDB is that it doesn't really take advantage of the Optane drive. The next graph compares the earlier RocksDB/Optane data to the 960 Pro, although the test didn't run quite as long (power outage).
 
 ![](https://github.com/cojen/Tupl/blob/master/docs/random-counters-rocks.svg)
 
