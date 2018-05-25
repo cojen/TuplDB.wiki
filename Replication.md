@@ -1,4 +1,4 @@
-Tupl's built-in replication subsystem is a single-master, [Raft-based](https://raft.github.io/) design, with a few key differences explained [later](#differences-from-raft). To create a database with replication support, a [`ReplicatorConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/ReplicatorConfig.html) object must be filled in:
+Tupl's built-in replication subsystem is a single-master, [Raft-based](https://raft.github.io/) design, with a few key differences explained [later](#differences-from-raft). To create a database with replication support, a [`ReplicatorConfig`](https://tupl.cojen.org/javadoc/org/cojen/tupl/repl/ReplicatorConfig.html) object must be filled in:
 
 ```java
 // Semi-unique identifier for the replication group, to
@@ -14,7 +14,7 @@ ReplicatorConfig replConfig = new ReplicatorConfig()
     .localPort(localPort);
 ```
 
-Then pass the replication config to the usual [`DatabaseConfig`](http://tupl.cojen.org/javadoc/org/cojen/tupl/DatabaseConfig.html) object, and open the database:
+Then pass the replication config to the usual [`DatabaseConfig`](https://tupl.cojen.org/javadoc/org/cojen/tupl/DatabaseConfig.html) object, and open the database:
 
 ```java
 DatabaseConfig dbConfig = ...
@@ -65,11 +65,11 @@ INFO: RECOVERY: Recovery completed in 0.052 seconds
 INFO: REPLICATION: Local member role changed: OBSERVER to NORMAL
 ```
 
-Only the leader can succeed in writing to the database. Writing to a replica causes an [`UnmodifableReplicaException`](http://tupl.cojen.org/javadoc/org/cojen/tupl/UnmodifiableReplicaException.html) to be thrown, rolling back the transaction.
+Only the leader can succeed in writing to the database. Writing to a replica causes an [`UnmodifableReplicaException`](https://tupl.cojen.org/javadoc/org/cojen/tupl/UnmodifiableReplicaException.html) to be thrown, rolling back the transaction.
 
 # Removing group members
 
-First deactivate the group member, and then run the [RemoveMember](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/RemoveMember.html) tool.
+First deactivate the group member, and then run the [RemoveMember](https://tupl.cojen.org/javadoc/org/cojen/tupl/repl/RemoveMember.html) tool.
 
 # Differences from Raft
 
@@ -77,11 +77,11 @@ First deactivate the group member, and then run the [RemoveMember](http://tupl.c
 * Native data processing is stream-oriented, not message-oriented.
 * Data replication burden is shared by all group members.
 
-Raft requires that all changes must be durable before they are replicated. This ensures that when consensus is reached, a majority of hosts would need to completely fail for a change to potentially roll back. Tupl's replication system by default only requires that a majority have reached consensus in volatile-memory only. If a majority of hosts are restarted within a short period of time (a few seconds), some committed changes might roll back. The trade-off is an increase in performance, by an order of magnitude. Changes become truly durable following a checkpoint or a [`sync`](http://tupl.cojen.org/javadoc/org/cojen/tupl/Database.html#sync--), and checkpoints run automatically once a second by default.
+Raft requires that all changes must be durable before they are replicated. This ensures that when consensus is reached, a majority of hosts would need to completely fail for a change to potentially roll back. Tupl's replication system by default only requires that a majority have reached consensus in volatile-memory only. If a majority of hosts are restarted within a short period of time (a few seconds), some committed changes might roll back. The trade-off is an increase in performance, by an order of magnitude. Changes become truly durable following a checkpoint or a [`sync`](https://tupl.cojen.org/javadoc/org/cojen/tupl/Database.html#sync--), and checkpoints run automatically once a second by default.
 
 During elections and membership changes, Tupl's replication system follows strict durability rules as per the Raft specification. Term and membership changes are infrequent and critical, and so relaxing durability of these events offers no benefit.
 
-Raft describes a replication log consisting of indexed variable-length messages. Tupl replicates messages in a stream-oriented fashion, which in way means that all messages are only one byte in length. Replication is performed in batches of bytes, typical of stream-oriented designs. This design merely simplifies how the log is encoded, and it also improves performance. Applications which use the replication system directly without a database do have a [message-oriented](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/MessageReplicator.html) option available, which is layered over the [stream-oriented](http://tupl.cojen.org/javadoc/org/cojen/tupl/repl/StreamReplicator.html) system.
+Raft describes a replication log consisting of indexed variable-length messages. Tupl replicates messages in a stream-oriented fashion, which in way means that all messages are only one byte in length. Replication is performed in batches of bytes, typical of stream-oriented designs. This design merely simplifies how the log is encoded, and it also improves performance. Applications which use the replication system directly without a database do have a [message-oriented](https://tupl.cojen.org/javadoc/org/cojen/tupl/repl/MessageReplicator.html) option available, which is layered over the [stream-oriented](https://tupl.cojen.org/javadoc/org/cojen/tupl/repl/StreamReplicator.html) system.
 
 In Raft, all changes must flow from the leader, and in a strict sequential order. If a replica is missing any data, Raft requires that the leader backtrack one message at a time until the replica can get caught up. This approach is simple, although not terribly efficient. In Tupl, replicas discover that they're missing data, and then they request it from any available peers. In the meantime, any new messages arriving from the leader are accepted (out of order), but they aren't applied until after the gaps in the log are filled in.
 
