@@ -30,7 +30,7 @@ Records should be ordered by key, and then use the [`findNearby`](https://cojen.
 
 By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`](https://cojen.github.io/Tupl/javadoc/org/cojen/tupl/Cursor.html#find-byte:A-) method should be used instead, but it will perform much more slowly than with ordered records.
 
-Consider using the [Sorter](http://tupl.cojen.org/javadoc/org/cojen/tupl/Database.html#newSorter-java.util.concurrent.Executor-) if the records aren't already ordered. Also see [Issue 91](https://github.com/cojen/Tupl/issues/91).
+Consider using the [Sorter](https://tupl.cojen.org/javadoc/org/cojen/tupl/Database.html#newSorter-java.util.concurrent.Executor-) if the records aren't already ordered. Also see [Issue 91](https://github.com/cojen/Tupl/issues/91).
 
 ## Q: Why does Tupl not suffer from garbage collection issues?
 
@@ -49,7 +49,7 @@ Without the direct page access mode, garbage collection pauses might be an issue
 Other tips for improving performance with large caches:
 
 * [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution.
-* [-XX:+PerfDisableSharedMem](http://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
+* [-XX:+PerfDisableSharedMem](https://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
 
 ## Q: When does the cache size increase?
 
@@ -69,7 +69,7 @@ Linux/F2FS appears to be the best file system to use, but only when the data fil
 
 Unfortunately, F2FS only tends to perform well on a freshly formatted file system. Sometimes writes to the database file hang, even when new. In long haul tests, [write performance plummets](https://github.com/cojen/Tupl/wiki/EXT4-vs-F2FS), down to a rate much lower than EXT4. EXT4 offers the best overall performance, over a wide range of workloads. It's likely the best choice to use in most circumstances.
 
-EXT4 isn't perfect, and it might behave badly with NAND flash SSDs (the most common type). The EXT4 allocation strategy spreads writes around the entire drive, fully defeating the SSD's ability to pre-erase blocks for future writes. Frequent trimming might be essential. See also: [Block allocation strategies of various filesystems](http://www.ogris.de/blkalloc/)
+EXT4 isn't perfect, and it might behave badly with NAND flash SSDs (the most common type). The EXT4 allocation strategy spreads writes around the entire drive, fully defeating the SSD's ability to pre-erase blocks for future writes. Frequent trimming might be essential. See also: [Block allocation strategies of various filesystems](https://www.ogris.de/blkalloc/)
 
 
 ## Q: How ACID are Tupl transactions?
