@@ -48,8 +48,8 @@ Without the direct page access mode, garbage collection pauses might be an issue
 
 Other tips for improving performance with large caches:
 
-* [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution. This option appears to have a negative affect on newer JVMs, or when running on machines with a high number of cores (32).
 * [-XX:+PerfDisableSharedMem](https://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
+* [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution. This option appears to have a negative affect on newer JVMs, or when running on machines with a high number of cores (32). Don't blindly assume that it will have a positive benefit.
 
 ## Q: When does the cache size increase?
 
