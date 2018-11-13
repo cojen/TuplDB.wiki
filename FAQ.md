@@ -2,6 +2,23 @@
 
 Tupl follows a copy-on-write design, with periodic checkpoints. This ensures that the database will not become corrupt due to an unexpected crash or power failure. All changes made up to the last checkpoint are guaranteed to be durable, as well as everything recovered from the redo log. The [DurabilityMode](https://tupl.cojen.org/javadoc/org/cojen/tupl/DurabilityMode.html) controls how changes are written to the redo log.
 
+## Q: How ACID are Tupl transactions?
+### What is the maximum supported isolation level?
+Isolation levels are selected with the [LockMode](https://tupl.cojen.org/javadoc/org/cojen/tupl/LockMode.html) enum. Note the lack of serializable or snapshot isolation.
+### Are writes atomic and durable, i.e. what happens if the JVM is shut down during a commit (power loss, process killed, ...)? Will this corrupt the store?
+Neither JVM failure, OS crash, or power failures can corrupt the store. If a weak [DurabilityMode](https://tupl.cojen.org/javadoc/org/cojen/tupl/DurabilityMode.html) is used, then recent transactions might rollback. Atomicity isn't compromised.
+### Is Tupl using pessimistic locking, or is there some MVCC algorithm in place?
+Tupl only supports pessimistic locking. It's possible to implement read-only snapshots without major changes, but fully optimistic transactions would be difficult. Some of its capabilities can be achieved by setting the transaction lock timeout to zero, however.
+
+## Q: What are the maximum key and value sizes?
+Keys can be as large as 2GiB, and values can be as large as 1EiB (with the default page size of 4096 bytes). Super large keys aren't recommended, since they're not optimized. Keys which are smaller than half the page size are optimized, which is about 2000 bytes when using the default page size. Applications which require large keys might benefit from a larger page size, which can be as large as 65536 bytes.
+
+## Q: Does Tupl require that the entire store fit into RAM?
+No. Pages are evicted as required, selecting the least recently used ones first. Always choose a large cache size for best performance.
+
+## Q: Is the initial startup time of a Tupl instance dependent on the size of the database? 
+Tupl startup time is influenced by redo log recovery time and the cache size. If a lot of changes were written to the redo log before a checkpoint was issued, then all those operations need to be replayed when the database is opened again. This cost can be reduced by enabling a [cache primer](https://tupl.cojen.org/javadoc/org/cojen/tupl/DatabaseConfig.html#cachePriming-boolean-), which pre-fetches pages before replaying the redo log. When a very large cache (>10GiB) is configured, it can take a few seconds for the pages to be allocated by the operating system itself. Installing an [EventListener](https://tupl.cojen.org/javadoc/org/cojen/tupl/EventListener.html)/[EventPrinter](https://tupl.cojen.org/javadoc/org/cojen/tupl/EventPrinter.html)/[EventLogger](https://tupl.cojen.org/javadoc/org/cojen/tupl/EventLogger.html) reveals how long each step takes.
+
 ## Q: How can I perform non-transactional writes?
 
 Pass [Transaction.BOGUS](https://tupl.cojen.org/javadoc/org/cojen/tupl/Transaction.html#BOGUS) to any parameter that accepts a Transaction instance. Passing null is not the same &mdash; null specifies an auto-commit transaction, which generates redo log entries. Non-transactional writes can be safely performed without risking database corruption, but checkpoints are required for the writes to become durable. By default, checkpoints are performed automatically every 1 to 60 seconds.
@@ -49,7 +66,7 @@ Without the direct page access mode, garbage collection pauses might be an issue
 Other tips for improving performance with large caches:
 
 * [-XX:+PerfDisableSharedMem](https://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
-* [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution. This option appears to have a negative affect on newer JVMs, or when running on machines with a high number of cores (32). Don't blindly assume that it will have a positive benefit.
+* [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution.
 
 ## Q: When does the cache size increase?
 
@@ -70,21 +87,3 @@ Linux/F2FS appears to be the best file system to use, but only when the data fil
 Unfortunately, F2FS only tends to perform well on a freshly formatted file system. Sometimes writes to the database file hang, even when new. In long haul tests, [write performance plummets](https://github.com/cojen/Tupl/wiki/EXT4-vs-F2FS), down to a rate much lower than EXT4. EXT4 offers the best overall performance, over a wide range of workloads. It's likely the best choice to use in most circumstances.
 
 EXT4 isn't perfect, and it might behave badly with NAND flash SSDs (the most common type). The EXT4 allocation strategy spreads writes around the entire drive, fully defeating the SSD's ability to pre-erase blocks for future writes. Frequent trimming might be essential. See also: [Block allocation strategies of various filesystems](https://www.ogris.de/blkalloc/)
-
-
-## Q: How ACID are Tupl transactions?
-### What is the maximum supported isolation level?
-Isolation levels are selected with the [LockMode](https://tupl.cojen.org/javadoc/org/cojen/tupl/LockMode.html) enum. Note the lack of serializable or snapshot isolation.
-### Are writes atomic and durable, i.e. what happens if the JVM is shut down during a commit (power loss, process killed, ...)? Will this corrupt the store?
-Neither JVM failure, OS crash, or power failures can corrupt the store. If a weak [DurabilityMode](https://tupl.cojen.org/javadoc/org/cojen/tupl/DurabilityMode.html) is used, then recent transactions might rollback. Atomicity isn't compromised.
-### Is Tupl using pessimistic locking, or is there some MVCC algorithm in place?
-Tupl only supports pessimistic locking. It's possible to implement read-only snapshots without major changes, but fully optimistic transactions would be difficult. Some of its capabilities can be achieved by setting the transaction lock timeout to zero, however.
-
-## Q: What are the maximum key and value sizes?
-Keys can be as large as 2GiB, and values can be as large as 1EiB (with the default page size of 4096 bytes). Super large keys aren't recommended, since they're not optimized. Keys which are smaller than half the page size are optimized, which is about 2000 bytes when using the default page size. Applications which require large keys might benefit from a larger page size, which can be as large as 65536 bytes.
-
-## Q: Does Tupl require that the entire store fit into RAM?
-No. Pages are evicted as required, selecting the least recently used ones first. Always choose a large cache size for best performance.
-
-## Q: Is the initial startup time of a Tupl instance dependent on the size of the database? 
-Tupl startup time is influenced by redo log recovery time and the cache size. If a lot of changes were written to the redo log before a checkpoint was issued, then all those operations need to be replayed when the database is opened again. This cost can be reduced by enabling a [cache primer](https://tupl.cojen.org/javadoc/org/cojen/tupl/DatabaseConfig.html#cachePriming-boolean-), which pre-fetches pages before replaying the redo log. When a very large cache (>10GiB) is configured, it can take a few seconds for the pages to be allocated by the operating system itself. Installing an [EventListener](https://tupl.cojen.org/javadoc/org/cojen/tupl/EventListener.html)/[EventPrinter](https://tupl.cojen.org/javadoc/org/cojen/tupl/EventPrinter.html)/[EventLogger](https://tupl.cojen.org/javadoc/org/cojen/tupl/EventLogger.html) reveals how long each step takes.
