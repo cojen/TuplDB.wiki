@@ -23,7 +23,7 @@ DatabaseConfig dbConfig = ...
 dbConfig.replicate(replConfig);
 
 // Enable message logging, through java.util.logging.
-dbConfig.eventListener(new EventPrinter());
+dbConfig.eventListener(new EventLogger());
 
 // Open the database.
 Database db = Database.open(dbConfig);
