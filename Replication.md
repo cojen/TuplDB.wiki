@@ -36,12 +36,12 @@ INFO: CACHE_INIT: Initializing 239694 cached nodes
 INFO: CACHE_INIT: Cache initialization completed in 0.218 seconds
 INFO: RECOVERY: Database recovery begin
 INFO: RECOVERY: Recovery completed in 0.024 seconds
-INFO: REPLICATION: Local member is the leader: term=1, index=0
+INFO: REPLICATION: Local member is the leader: term=1, position=0
 ```
 
 Instead of the usual "redo" log files, "repl" files are created in the base directory:
 
-* /var/lib/tupl/myapp.repl.1.0.0 - first replication log file: term 1, index 0, prev term 0.
+* /var/lib/tupl/myapp.repl.1.0.0 - first replication log file: term 1, position 0, prev term 0.
 * /var/lib/tupl/myapp.repl.group - text file containing group membership
 * /var/lib/tupl/myapp.repl - binary replication metadata file
 
