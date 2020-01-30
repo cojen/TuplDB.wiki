@@ -9,7 +9,7 @@ long groupToken = ...
 int localPort = 4501;
 
 // Replication configuration for the primordial group member.
-ReplicatorConfig replConfig = new ReplicatorConfig()
+var replConfig = new ReplicatorConfig()
     .groupToken(groupToken)
     .localPort(localPort);
 ```
@@ -43,7 +43,7 @@ Instead of the usual "redo" log files, "repl" files are created in the base dire
 
 * /var/lib/tupl/myapp.repl.1.0.0 - first replication log file: term 1, index 0, prev term 0.
 * /var/lib/tupl/myapp.repl.group - text file containing group membership
-* /var/lib/tupl/myapp.repl.md - binary replication metadata file
+* /var/lib/tupl/myapp.repl - binary replication metadata file
 
 Additional members must be configured with one or more "seeds". Once joined, the seeds aren't necessary anymore.
 
