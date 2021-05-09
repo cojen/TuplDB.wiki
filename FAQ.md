@@ -25,7 +25,7 @@ Pass [Transaction.BOGUS](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen
 
 ## Q: How can I perform bulk record insertion into an index?
 
-Records should be ordered by key, and then use the [`findNearby`](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#findNearby-byte:A-) method as follows:
+Records should be ordered by key, and then use the [`findNearby`](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#findNearby(byte[])) method as follows:
 
 ```java
     Index ix = ...
@@ -45,9 +45,9 @@ Records should be ordered by key, and then use the [`findNearby`](https://tupl.c
     db.checkpoint();
 ```
 
-By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#find-byte:A-) method should be used instead, but it will perform much more slowly than with ordered records.
+By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#find(byte[])) method should be used instead, but it will perform much more slowly than with ordered records.
 
-Consider using the [Sorter](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Database.html#newSorter-java.util.concurrent.Executor-) if the records aren't already ordered. Also see [Issue 91](https://github.com/cojen/Tupl/issues/91).
+Consider using the [Sorter](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Database.html#newSorter()) if the records aren't already ordered. Also see [Issue 91](https://github.com/cojen/Tupl/issues/91).
 
 ## Q: Why does Tupl not suffer from garbage collection issues?
 
@@ -59,9 +59,9 @@ All the data structures for managing Nodes and pages also rely exclusively on lo
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#directPageAccess-boolean-) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it. Cache sizes in the 100GB range work well in this mode, and the "parallel" collector is recommended over the "G1" collector. The ["ZGC"](https://wiki.openjdk.java.net/display/zgc/Main) collector appears to work quite well, although throughput is lower than with the parallel collector.
+Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#directPageAccess(boolean)) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it. Cache sizes in the 100GB range work well in this mode, and the "parallel" collector is recommended over the "G1" collector. The ["ZGC"](https://wiki.openjdk.java.net/display/zgc/Main) collector appears to work quite well, although throughput is lower than with the parallel collector.
 
-Without the direct page access mode, garbage collection pauses might be an issue for caches larger than 8GB. Use of the "G1" collector reduces the pause times, at the expense of overall throughput. A [secondary cache](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#secondaryCacheSize-long-) can be configured to expand the cache size without incurring garbage collection overhead. If necessary, the secondary cache can also be enabled for use with the direct page access mode.
+Without the direct page access mode, garbage collection pauses might be an issue for caches larger than 8GB. Use of the "G1" collector reduces the pause times, at the expense of overall throughput.
 
 Other tips for improving performance with large caches:
 
@@ -76,13 +76,13 @@ When only the minimum cache size is configured, the maximum size is set to match
 
 ## Q: Why is write performance sometimes erratic?
 
-Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#dataFiles-java.io.File...-) the data file, and this can significantly improve write concurrency.
+Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#dataFiles(java.io.File...)) the data file, and this can significantly improve write concurrency.
 
 This technique is most effective on Windows/NTFS. Older versions of Linux/EXT4 also benefited from the striping technique, but newer versions perform well without striping. In some cases, striping tends to hurt performance. For best throughput and performance consistency, consider using a block device directly and bypass the file system.
 
 Linux/XFS tends to perform more consistently than EXT4, although write stalls up to a minute were observed in one test. From dmesg: "possible memory allocation deadlock size 313808 in kmem_alloc (mode:0x2400240)".  Throughput appears to be about 15% better when using EXT4. And BTRFS tends to perform quite poorly, with frequent stalls that last for several seconds. Striping the data file doesn't improve BTRFS performance.
 
-Linux/F2FS appears to be the best file system to use, but only when the data file is striped. In one test, striping into eight separate files yielded a 2.2x throughput improvement over EXT4. Amazingly, F2FS outperformed a raw block device by about 1.2x. By [preallocating](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Database.html#preallocate-long-) space to match the block device size, writes appear more sequential to the SSD and then performance to a raw block device matches that of F2FS.
+Linux/F2FS appears to be the best file system to use, but only when the data file is striped. In one test, striping into eight separate files yielded a 2.2x throughput improvement over EXT4. Amazingly, F2FS outperformed a raw block device by about 1.2x. By [preallocating](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Database.html#preallocate(long)) space to match the block device size, writes appear more sequential to the SSD and then performance to a raw block device matches that of F2FS.
 
 Unfortunately, F2FS only tends to perform well on a freshly formatted file system. Sometimes writes to the database file hang, even when new. In long haul tests, [write performance plummets](https://github.com/cojen/Tupl/wiki/EXT4-vs-F2FS), down to a rate much lower than EXT4. EXT4 offers the best overall performance, over a wide range of workloads. It's likely the best choice to use in most circumstances.
 
