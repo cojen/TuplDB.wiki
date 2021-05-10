@@ -59,14 +59,12 @@ All the data structures for managing Nodes and pages also rely exclusively on lo
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#directPageAccess(boolean)) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it. Cache sizes in the 100GB range work well in this mode, and the "parallel" collector is recommended over the "G1" collector. The ["ZGC"](https://wiki.openjdk.java.net/display/zgc/Main) collector appears to work quite well, although throughput is lower than with the parallel collector.
-
-Without the direct page access mode, garbage collection pauses might be an issue for caches larger than 8GB. Use of the "G1" collector reduces the pause times, at the expense of overall throughput.
+Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#directPageAccess(boolean)) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it.
 
 Other tips for improving performance with large caches:
 
 * [-XX:+PerfDisableSharedMem](https://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
-* [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution. Not recommended when using the G1 collector, since it tends to slow it down.
+* [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution.
 
 ## Q: When does the cache size increase?
 
