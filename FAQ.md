@@ -65,6 +65,7 @@ Other tips for improving performance with large caches:
 
 * [-XX:+PerfDisableSharedMem](https://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
 * [-XX:+UseCondCardMark](https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution.
+* Use a concurrent collector like [ZGC](https://wiki.openjdk.java.net/display/zgc/Main) or [Shenandoah](https://wiki.openjdk.java.net/display/shenandoah).
 
 ## Q: When does the cache size increase?
 
