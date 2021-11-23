@@ -47,7 +47,7 @@ Records should be ordered by key, and then use the [`findNearby`](https://tupl.c
 
 By using the `findNearby` method, the search cost to find the next ordered key is effectively nothing. If the records to insert are only mostly ordered, `findNearby` still works properly, but not optimally. For randomly ordered records, the regular [`find`](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#find(byte[])) method should be used instead, but it will perform much more slowly than with ordered records.
 
-Consider using the [Sorter](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Database.html#newSorter()) if the records aren't already ordered. Also see [Issue 91](https://github.com/cojen/Tupl/issues/91).
+Consider using the [Sorter](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Database.html#newSorter()) if the records aren't already ordered.
 
 ## Q: Why does Tupl not suffer from garbage collection issues?
 
