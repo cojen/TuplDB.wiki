@@ -17,7 +17,7 @@ Keys can be as large as 2GiB, and values can be as large as 1EiB (with the defau
 No. Pages are evicted as required, selecting the least recently used ones first. Always choose a large cache size for best performance.
 
 ## Q: Is the initial startup time of a Tupl instance dependent on the size of the database? 
-Tupl startup time is influenced by redo log recovery time and the cache size. If a lot of changes were written to the redo log before a checkpoint was issued, then all those operations need to be replayed when the database is opened again. This cost can be reduced by enabling a [cache primer](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#cachePriming(boolean)), which pre-fetches pages before replaying the redo log. When a very large cache (>10GiB) is configured, it can take a few seconds for the pages to be allocated by the operating system itself. Installing an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/EventListener.html) reveals how long each step takes.
+Tupl startup time is influenced by redo log recovery time and the cache size. If a lot of changes were written to the redo log before a checkpoint was issued, then all those operations need to be replayed when the database is opened again. This cost can be reduced by enabling a [cache primer](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#cachePriming(boolean)), which pre-fetches pages before replaying the redo log. When a very large cache (>10GiB) is configured, it can take a few seconds for the pages to be allocated by the operating system itself. Installing an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/diag/EventListener.html) reveals how long each step takes.
 
 ## Q: How can I perform non-transactional writes?
 
@@ -75,7 +75,7 @@ When only the minimum cache size is configured, the maximum size is set to match
 
 ## Q: Why is write performance sometimes erratic?
 
-Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#dataFiles(java.io.File...)) the data file, and this can significantly improve write concurrency.
+Write performance can dip when automatic checkpoints run, which forcibly flush all dirty pages to the storage device. This can be verified by adding an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/diag/EventListener.html). The bottleneck is often the file system, which might not be optimized for randomly ordered writes. A simple workaround is to [stripe](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#dataFiles(java.io.File...)) the data file, and this can significantly improve write concurrency.
 
 This technique is most effective on Windows/NTFS. Older versions of Linux/EXT4 also benefited from the striping technique, but newer versions perform well without striping. In some cases, striping tends to hurt performance. For best throughput and performance consistency, consider using a block device directly and bypass the file system.
 
