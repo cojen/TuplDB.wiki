@@ -53,9 +53,9 @@ Consider using the [Sorter](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/co
 
 Generational garbage collectors work best at collecting objects which have a very short lifetime. Objects which reach the old generation should be retained as long as possible, to avoid expensive full collections. When the old generation is collected, the cost can be reduced if the number of objects visited is minimized. Tupl exploits this behavior by recycling objects as much as possible, all of which reside in the old generation. The design favors multipurpose objects over specialization, which makes recycling more effective.
 
-Tupl's cache is primarily backed by a set of Nodes pointing to byte arrays, all of which are recycled. Nodes are recycled for use by b-trees, undo logs, free lists, and large values. The Nodes are not specialized through subclassing, since this would prevent effective recycling. The byte arrays are "pages" of uniform size, and so no special allocation logic or compaction is required for handling them.
+Tupl's cache is primarily backed by a set of Nodes pointing to off heap memory, where each unit of memory is a fixed sized page. Nodes are recycled for use by b-trees, undo logs, free lists, and large values. Off heap memory is allocated at startup by a single call to mmap (anonymous), although additional pages are allocated using malloc if the cache is configured to grow over time.
 
-All the data structures for managing Nodes and pages also rely exclusively on long-lived objects. An "intrusive" design is used, in which the Nodes themselves participate in the collections. They manage their own hash collision chains and linked list references. The use of standard Java collections would cause internal entry objects to be created, which in turn causes more work for the garbage collector.
+All the data structures for managing Nodes rely exclusively on long-lived objects. An "intrusive" design is used, in which the Nodes themselves participate in the collections. They manage their own hash collision chains and linked list references. The use of standard Java collections would cause internal entry objects to be created, which in turn causes more work for the garbage collector.
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
