@@ -59,7 +59,7 @@ All the data structures for managing Nodes rely exclusively on long-lived object
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them. The [direct page access](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#directPageAccess(boolean)) mode takes advantage of the "Unsafe" class, and it allocates pages outside the Java heap. By default, this mode is enabled if the JVM supports it.
+Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them.
 
 Other tips for improving performance with large caches:
 
