@@ -83,7 +83,7 @@ The testing continues with the same database after the update test has run. This
 
 ![rm2_1](https://github.com/cojen/Tupl/assets/2822640/89f039b0-8711-40dd-b4b8-2cd79df908d6)
 
-As shown earlier, Tupl is faster than LDMB at scans, and it's faster at updates. It's still faster when mixing the operations together. Because 10% of the operations are updates, I also did a 2<sup>nd</sup> pass test with LMDB.
+As shown earlier, Tupl is faster than LDMB at scans, and it's faster at updates. It's still faster when mixing the operations together. Because 10% of the operations are updates, I also did a 2<sup>nd</sup> pass test with LMDB. By the way, I have no idea why Tupl shows a performance boost at the 200M mark.
 
 ![rm2_scalability_1](https://github.com/cojen/Tupl/assets/2822640/ee8bc728-00fa-4e3e-ae9a-51e1aa4124ba)
 ![rm2_scalability_2](https://github.com/cojen/Tupl/assets/2822640/d834f45f-f193-45fa-9c0d-159b5ba5f09b)
