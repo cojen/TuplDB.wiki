@@ -5,6 +5,7 @@ Test setup:
 * CPU: Ryzen 7 1700
     * 8 physical cores, 16 logical cores
 * Kernel: 5.4.0-169
+* File system: ext4
 * LMDB Java: 0.8.3
     * Map size: 300GB
     * MDB_NOSYNC, MDB_NOMETASYNC, MDB_NORDAHEAD
