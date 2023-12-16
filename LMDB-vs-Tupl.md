@@ -70,7 +70,7 @@ Tupl is clearly much faster at updating entries than LMDB. Note that there's a "
 
 Again, both databases show a dip in performance when the key range reaches about 380 million, because the database no longer fits in the cache. The dip is less pronounced with LDMB because the update CPU overhead is much higher than with Tupl. In the 2<sup>nd</sup> pass, the overhead is so high that the dip disappears entirely.
 
-This next charts show update scalability as more threads are added.
+These next charts show update scalability as more threads are added.
 
 ![ru_scalability_1](https://github.com/cojen/Tupl/assets/2822640/604884f8-c066-4c52-ae79-efe81976bb3f)
 ![ru_scalability_2](https://github.com/cojen/Tupl/assets/2822640/fb177a4d-1072-42cf-92f0-64e33763ebb7)
