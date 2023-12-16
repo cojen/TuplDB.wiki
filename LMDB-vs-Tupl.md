@@ -79,7 +79,7 @@ Because Tupl supports concurrent writes, update performance actually scales as m
 
 ### Random mix performance
 
-The testing continues with the same database after the update test has run. This time, test threads randomly choose to perform a scan of 100 values (90% of the time) or an update.
+The testing continues with the same database after the update test has run. This time, the threads randomly choose to perform a scan of 100 values (90% of the time) or else they do an update.
 
 ![rm2_1](https://github.com/cojen/Tupl/assets/2822640/89f039b0-8711-40dd-b4b8-2cd79df908d6)
 
