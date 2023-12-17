@@ -11,7 +11,7 @@ Test setup:
     * MDB_NOSYNC, MDB_NOMETASYNC, MDB_NORDAHEAD
 * Tupl: 1.8.0
     * Cache size: 44GB
-    * DurabilityMode.NO_FLUSH
+    * DurabilityMode.NO_REDO
 
 ### Random insert performance
 
