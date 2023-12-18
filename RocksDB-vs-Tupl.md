@@ -57,7 +57,20 @@ The second chart is averaging over the 700 to 900 million key range, and so the 
 
 ### Random scan performance
 
-TBD
+This test ran with the same database which was prepared for the random read performance test. Like the earlier test, it randomly selects a key over a specific range. The difference is that it scans over 100 entries using a cursor instead of retrieving a single value.
+
+Like before, the entire test was run several times, with 1, 2, 4, 8, and 16 threads. This first chart shows the results for 1 thread, and charts with more threads have a similar shape, but they aren't shown.
+
+![rs2_1](https://github.com/cojen/Tupl/assets/2822640/bd56291a-feb9-4912-8f27-4f8bd8c8f8c0)
+
+Tupl is much faster than LMDB in this test. As before, both show a dip in performance when the key range reaches about 380 million, because the database no longer fits in the cache. There's no significant dip with RocksDB, suggesting that it has a CPU bottleneck.
+
+These next charts show read scan scalability as more threads are added.
+
+![rs2_scalability_1](https://github.com/cojen/Tupl/assets/2822640/040c3177-2f67-4f5d-9928-9e2b3fb013d8)
+![rs2_scalability_2](https://github.com/cojen/Tupl/assets/2822640/c7413446-4d26-474b-bb5c-9e6a53e4c969)
+
+Tupl and RocksDB both scale as threads are added, but Tupl is always faster. Like the simple read test, the performance gap between the two databases is narrower when the bottleneck shifts more towards I/O.
 
 ### Random update performance
 
