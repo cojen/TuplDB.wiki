@@ -74,7 +74,28 @@ Tupl and RocksDB both scale as threads are added, but Tupl is always faster. Lik
 
 ### Random update performance
 
-TBD
+The testing continues with the same database, except this time entries are randomly selected and updated with a new value of the same size (100 bytes). Like before, the entire test was run several times, with 1, 2, 4, 8, and 16 threads.
+
+![ru_1](https://github.com/cojen/Tupl/assets/2822640/1fe46340-43db-4598-924b-2d85c4b2870f)
+
+This test shows that RocksDB has a clear advantage over Tupl, but only when the range of updates exceeds the cache size. This is one area in which a log-structured design can out perform a traditional B-Tree, but it's only true when performing unchecked value replacement. A later section examines the performance of read-modify-write operations.
+
+These next charts show update scalability as more threads are added.
+
+![ru_scalability_1](https://github.com/cojen/Tupl/assets/2822640/658c6ec7-ea14-4b5e-8b60-7407f5273ff2)
+![ru_scalability_2](https://github.com/cojen/Tupl/assets/2822640/790b093f-3ac5-4f5b-86d2-1db0c26f1ba8)
+
+The first chart shows that both Tupl and RocksDB scale with more threads, but Tupl is faster when the active range fits in memory. The second chart shows that RocksDB doesn't scale well with more threads. With 4 threads, Tupl performs better than RocksDB, and it keeps scaling with more threads. RocksDB performance peaks with 4 threads, and it gets slower with more threads.
+
+It's possible that RocksDB needs to perform more background tasks to manage updates, but eventually these tasks get overwhelmed and can't keep up. These next charts suggest that this is likely the case.
+
+![ru_rocks](https://github.com/cojen/Tupl/assets/2822640/d57db8d0-d512-4359-aa15-077ff4f2d226)
+
+With 1 or 2 threads, update performance is fairly smooth and consistent. The same is true with 4 threads, up to a point (600M). With 8 and 16 threads, update performance is completely chaotic. Compare this to Tupl's update rate:
+
+![ru_tupl](https://github.com/cojen/Tupl/assets/2822640/6c2d29aa-98f8-4e8f-b422-514ec4bba6f9)
+
+Tupl does show some variation in performance with 8 and 16 threads, but it's much less severe than with RocksDB.
 
 ### Random read-modify-write performance
 
