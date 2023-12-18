@@ -62,7 +62,7 @@ Like before, the entire test was run several times, with 1, 2, 4, 8, and 16 thre
 
 ![rs2_1](https://github.com/cojen/Tupl/assets/2822640/bd56291a-feb9-4912-8f27-4f8bd8c8f8c0)
 
-Tupl is much faster than LMDB in this test. As before, both show a dip in performance when the key range reaches about 380 million, because the database no longer fits in the cache. There's no significant dip with RocksDB, suggesting that it has a CPU bottleneck.
+Tupl is much faster than RocksDB in this test. As before, both show a dip in performance when the key range reaches about 380 million, because the database no longer fits in the cache. There's no significant dip with RocksDB, suggesting that it has a CPU bottleneck.
 
 These next charts show read scan scalability as more threads are added.
 
