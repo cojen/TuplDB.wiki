@@ -35,7 +35,6 @@ For this round of tests, I didn't bother measuring insert performance when start
 
 ### Random read performance
 
-
 To prepare for this test, a fresh database was created with 1 billion sequentially ordered entries. The key size is 8 bytes, and the value size is 100 bytes.
 
 The test measures the performance of transactionally reading one value against a randomly selected key, within a specific range. Initially, the key range is restricted to the first 10 million entries, and the test runs over this range for 10 seconds. The key range is expanded by an additional 10 million entries, tested for 10 seconds, and so on, up to a maximum range of 1 billion entries. Each time the range is expanded, the newly added key range is pre-scanned to populate the cache. The pre-scan time is not included in the test result time.
@@ -57,7 +56,7 @@ The second chart is averaging over the 700 to 900 million key range, and so the 
 
 ### Random scan performance
 
-This test ran with the same database which was prepared for the random read performance test. Like the earlier test, it randomly selects a key over a specific range. The difference is that it scans over 100 entries using a cursor instead of retrieving a single value.
+This test ran with the same database which was prepared for the random read performance test. Like the earlier test, it randomly selects a key over a specific range. The difference is that it transactionally scans over 100 entries using a cursor instead of retrieving a single value.
 
 Like before, the entire test was run several times, with 1, 2, 4, 8, and 16 threads. This first chart shows the results for 1 thread, and charts with more threads have a similar shape, but they aren't shown.
 
@@ -74,7 +73,7 @@ Tupl and RocksDB both scale as threads are added, but Tupl is always faster. Lik
 
 ### Random update performance
 
-The testing continues with the same database, except this time entries are randomly selected and updated with a new value of the same size (100 bytes). Like before, the entire test was run several times, with 1, 2, 4, 8, and 16 threads.
+The testing continues with the same database, except this time entries are randomly selected and transactionally updated with a new value of the same size (100 bytes). Like before, the entire test was run several times, with 1, 2, 4, 8, and 16 threads.
 
 ![ru_1](https://github.com/cojen/Tupl/assets/2822640/1fe46340-43db-4598-924b-2d85c4b2870f)
 
