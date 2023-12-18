@@ -126,4 +126,9 @@ Again, Tupl and RocksDB scale with more threads, and Tupl outperforms RocksDB.
 
 ### Conclusions
 
-TBD
+Tupl implements a traditional B-Tree, but RocksDB implements a log-structured merge-tree (LSM). Compared to a B-Tree, it's generally assumed that an LSM design is faster at writing, but slower at reading. These tests confirm that, but only for a very specific case. In particular, for unchecked updates, when the active set doesn't fit in memory, and when there are fewer than 4 writing threads.
+
+Applications using a database typically perform more reads than writes, and so in general it doesn't make sense to choose an LSM design over a traditional B-Tree. A write-heavy application which works well with RocksDB would do just as well with Tupl, as long as the work is being performed by many threads.
+
+One thing this test did not examine is the effects of write amplification. The storage device used was an Optane 3D XPoint SSD, which has unmatched write performance when compared to NAND flash SSDs. Because write performance varies so much among the different NAND flash SSD models, these test results can also vary quite a bit. A write-heavy application which is storing to a low-end SSD might do much better with RocksDB than with Tupl. However, low-end SSDs tend to be slow at reading too, and RocksDB is always slower than Tupl when reading.
+
