@@ -29,7 +29,9 @@ Note regarding RocksDB cache size: I did notice that a larger cache size improve
 
 ### Random insert performance
 
-TBD
+For this round of tests, I didn't bother measuring insert performance when starting from an empty database. Older tests examined this and are still valid.
+* [RocksDB vs Tupl on 960 Pro](https://github.com/cojen/Tupl/wiki/RocksDB-vs-Tupl-on-960-Pro)
+* [RocksDB vs Tupl on Optane](https://github.com/cojen/Tupl/wiki/RocksDB-vs-Tupl-on-Optane)
 
 ### Random read performance
 
