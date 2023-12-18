@@ -98,11 +98,31 @@ Tupl does show some variation in performance with 8 and 16 threads, but it's muc
 
 ### Random read-modify-write performance
 
-TBD
+This test is similar to the previous update test except it performs read-modify-write style updates. For each transaction, an existing value is selected at random, the first and last bytes of the value are modified, and the value is stored back. With Tupl, a cursor is used to perform the operation, but not with RocksDB because it doesn't support updatable cursors.
+
+![ru2_1](https://github.com/cojen/Tupl/assets/2822640/9a7511bb-54d9-42ea-a0c1-074563ccbdb7)
+
+The shape of this chart looks every similar to that of the random read test, and RocksDB performance is dominated by the read operation. Unlike with unchecked updates, log-structured designs aren't able to optimize read-modify-write operations.
+
+These next charts show read-modify-write scalability as more threads are added.
+
+![ru2_scalability_1](https://github.com/cojen/Tupl/assets/2822640/7464c839-506d-42fd-9a84-1cf957ca65f7)
+![ru2_scalability_2](https://github.com/cojen/Tupl/assets/2822640/610aef2e-1a35-45b7-af91-a6acd2389ee9)
+
+Like with the random read test, Tupl and RocksDB scale with more threads. In all cases, Tupl outperforms RocksDB.
 
 ### Random mix performance
 
-TBD
+The random mix test combines scan performance with unchecked update performance. The threads randomly choose to perform a scan of 100 values (90% of the time) or else they do an update. Both operations are transactional.
+
+![rm2_1](https://github.com/cojen/Tupl/assets/2822640/1c4d753b-68c8-4340-b5b5-3f97d1a2a97d)
+
+The presence of updates doesn't appear to affect the shape of the charts, and the overall performance is similar to the random scan test. For completeness, here's the scalability charts:
+
+![rm2_scalability_1](https://github.com/cojen/Tupl/assets/2822640/fd36aebb-73e1-41a7-bf9b-37ffb7d428f5)
+![rm2_scalability_2](https://github.com/cojen/Tupl/assets/2822640/8fc29dc4-34f5-4893-acb9-d43e863b21cf)
+
+Again, Tupl and RocksDB scale with more threads, and Tupl outperforms RocksDB.
 
 ### Conclusions
 
