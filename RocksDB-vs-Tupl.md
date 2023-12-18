@@ -25,7 +25,7 @@ Test setup:
     * Cache size: 44GB
     * DurabilityMode.NO_REDO
 
-Note regarding RocksDB cache size: I did notice that a larger cache size improved performance, but eventually the process would consume all the RAM and would be killed by the OS. With 16GB, the tests just barely passed before running out of RAM.
+Note regarding the RocksDB cache size: I did notice that a larger cache size improved performance, but eventually the process would consume all the RAM and would be killed by the OS. With 16GB, the tests just barely passed before running out of RAM.
 
 ### Random insert performance
 
