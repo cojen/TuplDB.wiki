@@ -12,6 +12,7 @@ Test setup:
 * Tupl: 1.8.0
     * Cache size: 44GB
     * DurabilityMode.NO_REDO
+    * G1GC, -XX:+UseLargePages -XX:+UseTransparentHugePages
 
 ### Random insert performance
 
