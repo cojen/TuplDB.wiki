@@ -16,7 +16,7 @@ Test setup:
 
 ### Random insert performance
 
-This test measures the time to insert 1 billion random entries into the database, starting from empty. The key size is 8 bytes, and the value size is 100 bytes. It should be noted that the insert operations were allowed to overwrite any existing entry — they were essentially "put" or "store" operations, although the probability of a collision was quite low.
+This test measures the time to insert 1 billion random entries into the database, starting from empty, using one thread. The key size is 8 bytes, and the value size is 100 bytes. It should be noted that the insert operations were allowed to overwrite any existing entry — they were essentially "put" or "store" operations, although the probability of a collision was quite low.
 
 This chart shows the insert performance relative to the current number of entries.
 ![ri](https://github.com/cojen/Tupl/assets/2822640/8dc10551-b95d-4709-9a18-39d06b7942f5)
