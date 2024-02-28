@@ -44,7 +44,7 @@ The entire test was run several times, with 1, 2, 4, 8, and 16 threads. This fir
 
 ![rr_1](https://github.com/cojen/Tupl/assets/2822640/fb82a8db-dae3-4a99-b405-4922033a0e4d)
 
-Tupl is much faster than RockDB at reading, but this is to be expected considering that log-structured designs like RockDB are slower than traditional B-Tree designs. Tupl shows a dip in performance when the key range reaches about 380 million, because the database no longer fits in the cache. A similar dip can be seen with RocksDB, but it occurs sooner because the block cache size need to be restricted to 16GB.
+Tupl is much faster than RockDB at reading, but this is to be expected considering that log-structured designs like RockDB are slower than traditional B-Tree designs. Tupl shows a dip in performance when the key range reaches about 380 million, because the database no longer fits in the cache. A similar dip can be seen with RocksDB, but it occurs sooner because the block cache size needed to be restricted to 16GB.
 
 These next charts show how Tupl and RocksDB scale as more read threads are added to the test.
 
