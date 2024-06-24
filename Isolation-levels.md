@@ -17,7 +17,7 @@ When using nested transaction scopes, the held locks which were acquired within 
 
 ### Cursor stability
 
-The base cursor API doesn't support cursor stability, except when using a repeatable read isolation level. With the read committed level, the lock is released immediately after the entry has been copied to the cursor's [value](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#value()). To emulate cursor stability with the read committed level, the lock can be explicitly released when advancing the cursor:
+The base cursor API doesn't support [cursor stability](https://jepsen.io/consistency/models/cursor-stability), except when using a repeatable read isolation level. With the read committed level, the lock is released immediately after the entry has been copied to the cursor's [value](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#value()). To emulate cursor stability with the read committed level, the lock can be explicitly released when advancing the cursor:
 
 ```java
 Database db = ...
@@ -39,4 +39,9 @@ try (Cursor c = view.newCursor(txn)) {
     txn.exit();
 }
 ```
+
+## Table API
+
+The [table](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Table.html) API builds upon the base API and introduces predicate locking and automatic cursor stability.
+
 
