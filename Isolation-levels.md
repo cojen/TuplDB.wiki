@@ -45,16 +45,28 @@ try (Cursor c = view.newCursor(txn)) {
 
 The [table](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Table.html) API builds upon the base API and introduces predicate locking and automatic cursor stability. Predicate locks and row locks are used to implement serializable isolation, which is the default. Predicate locks prevent rows from being inserted or updated into the query results of another transaction, and row locks prevent deletes as usual.
 
-| Isolation level   | Transaction mode               | Read lock type     | Write lock type | Predicate lock | Cursor stability
-|-------------------|--------------------------------|--------------------|-----------------|----------------|-----------------
-| Serializable      | UPGRADABLE_READ                | upgradable         | exclusive       | yes            | yes
-| Serializable      | REPEATABLE_READ                | shared/upgradable* | exclusive       | yes            | yes
-| Repeatable&nbsp;read** | —                              | —                  | —               | —              | —
-| Read committed    | READ_COMMITTED                 | shared/upgradable* | exclusive       | yes            | updater*
-| Read committed    | Auto-commit (null transaction) | shared/upgradable* | exclusive       | no             | updater*
-| Read uncommitted  | READ_UNCOMMITTED               | none/upgradable*   | exclusive       | no             | updater*
-| —                 | UNSAFE                         | none               | none            | no             | no
+Note than when using the table API, a pure repeatable read isolation level cannot be configured. Instead, the isolation level is promoted to serializable, which is stronger.
 
-\* When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Updater.html) instead of a [scanner](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Scanner.html), the read lock type is upgradable, and cursor stability is automatic.
+When using a [scanner](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Scanner.html):
 
-\** When using the table API, a pure repeatable read isolation level cannot be configured. Instead, the isolation level is promoted to serializable, which is stronger.
+| Isolation level   | Transaction mode               | Read lock type | Write lock type | Predicate lock | Cursor stability
+|-------------------|--------------------------------|----------------|-----------------|----------------|-----------------
+| Serializable      | UPGRADABLE_READ                | upgradable     | exclusive       | yes            | yes
+| Serializable      | REPEATABLE_READ                | shared         | exclusive       | yes            | yes
+| Repeatable read   | —                              | —              | —               | —              | —
+| Read committed    | READ_COMMITTED                 | shared         | exclusive       | yes            | no
+| Read committed    | Auto-commit (null transaction) | shared         | exclusive       | no             | no
+| Read uncommitted  | READ_UNCOMMITTED               | none           | exclusive       | no             | no
+| —                 | UNSAFE                         | none           | none            | no             | no
+
+When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Updater.html):
+
+| Isolation level   | Transaction mode               | Read lock type | Write lock type | Predicate lock | Cursor stability
+|-------------------|--------------------------------|----------------|-----------------|----------------|-----------------
+| Serializable      | UPGRADABLE_READ                | upgradable     | exclusive       | yes            | yes
+| Serializable      | REPEATABLE_READ                | upgradable     | exclusive       | yes            | yes
+| Repeatable read   | —                              | —              | —               | —              | —
+| Read committed    | READ_COMMITTED                 | upgradable     | exclusive       | yes            | yes
+| Read committed    | Auto-commit (null transaction) | upgradable     | exclusive       | no             | yes
+| Read uncommitted  | READ_UNCOMMITTED               | upgradable     | exclusive       | no             | yes
+| —                 | UNSAFE                         | none           | none            | no             | no
