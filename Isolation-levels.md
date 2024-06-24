@@ -72,4 +72,4 @@ When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/
 | Read uncommitted  | —                              | —              | —               | —              | —
 | —                 | UNSAFE                         | none           | none            | no             | no
 
-Note that when using an updater, the read uncommitted isolation level isn't supported, and instead the stronger read committed mode is used.
+Note that when using an updater, the read uncommitted isolation level isn't supported, and instead the stronger read committed level is used.
