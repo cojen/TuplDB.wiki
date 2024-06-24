@@ -45,14 +45,16 @@ try (Cursor c = view.newCursor(txn)) {
 
 The [table](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Table.html) API builds upon the base API and introduces predicate locking and automatic cursor stability. Predicate locks and row locks are used to implement serializable isolation, which is the default. Predicate locks prevent rows from being inserted or updated into the query results of another transaction, and row locks prevent deletes as usual.
 
-| Isolation level  | Transaction mode               | Read lock type | Write lock type | Predicate lock
-|------------------|--------------------------------|----------------|-----------------|---------------
-| Serializable     | UPGRADABLE_READ                | upgradable     | exclusive       | yes
-| Serializable     | REPEATABLE_READ                | shared         | exclusive       | yes
-| Repeatable read  | —                              | —              | —               | —
-| Read committed   | READ_COMMITTED                 | shared         | exclusive       | yes
-| Read committed   | Auto-commit (null transaction) | shared         | exclusive       | no
-| Read uncommitted | READ_UNCOMMITTED               | none           | exclusive       | no
-| —                | UNSAFE                         | none           | none            | no
+| Isolation level   | Transaction mode               | Read lock type     | Write lock type | Predicate lock | Cursor stability
+|-------------------|--------------------------------|--------------------|-----------------|----------------|-----------------
+| Serializable      | UPGRADABLE_READ                | upgradable         | exclusive       | yes            | yes
+| Serializable      | REPEATABLE_READ                | shared/upgradable* | exclusive       | yes            | yes
+| Repeatable read** | —                              | —                  | —               | —              | —
+| Read committed    | READ_COMMITTED                 | shared/upgradable* | exclusive       | yes            | with updater*
+| Read committed    | Auto-commit (null transaction) | shared/upgradable* | exclusive       | no             | with updater*
+| Read uncommitted  | READ_UNCOMMITTED               | none               | exclusive       | no             | no
+| —                 | UNSAFE                         | none               | none            | no             | no
 
-When using the table API, a pure repeatable read isolation level cannot be configured. Instead, the isolation level is promoted to serializable, which is stronger.
+\* When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Updater.html) instead of a [scanner](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Scanner.html), the read lock type is upgradable, and cursor stability is automatic.
+
+\** When using the table API, a pure repeatable read isolation level cannot be configured. Instead, the isolation level is promoted to serializable, which is stronger.
