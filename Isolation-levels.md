@@ -49,7 +49,7 @@ The [table](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Table.h
 |-------------------|--------------------------------|--------------------|-----------------|----------------|-----------------
 | Serializable      | UPGRADABLE_READ                | upgradable         | exclusive       | yes            | yes
 | Serializable      | REPEATABLE_READ                | shared/upgradable* | exclusive       | yes            | yes
-| Repeatable read** | —                              | —                  | —               | —              | —
+| Repeatable&nbsp;read** | —                              | —                  | —               | —              | —
 | Read committed    | READ_COMMITTED                 | shared/upgradable* | exclusive       | yes            | with updater*
 | Read committed    | Auto-commit (null transaction) | shared/upgradable* | exclusive       | no             | with updater*
 | Read uncommitted  | READ_UNCOMMITTED               | none               | exclusive       | no             | no
