@@ -14,3 +14,29 @@ For all modes except for UNSAFE, writing an entry acquires an exclusive lock, wh
 When reading an entry with a repeatable read isolation level, the associated read lock is held until the transaction (or scope) finishes. When updating an entry using the REPEATABLE_READ lock mode, the associated lock might need to be upgraded from a shared lock to an exclusive lock. Because this is deadlock prone, and so the upgrade attempt is [illegal](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/IllegalUpgradeException.html) by default. If desired, the [rule](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/LockUpgradeRule.html) can be changed to allow the upgrade to succeed under some circumstances.
 
 When using nested transaction scopes, the held locks which were acquired within the scope are promoted to the parent scope only when the scope commits. If the scope is rolled back, all of the locks acquired within the scope are released after undoing any changes. A scope which commits behaves as if the scope wasn't nested, and a scope which rolls back behaves as if it never existed at all.
+
+### Cursor stability
+
+The base cursor API doesn't support cursor stability, except when using a repeatable read isolation level. With the read committed level, the lock is released immediately after the entry has been copied to the cursor's [value](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Cursor.html#value()). To emulate cursor stability with the read committed level, the lock can be explicitly released when advancing the cursor:
+
+```java
+Database db = ...
+View view = ...
+
+Transaction txn = db.newTransaction(); // UPGRADABLE_READ
+
+try (Cursor c = view.newCursor(txn)) {
+    for (LockResult result = c.first(); c.key() != null; result = c.next()) {
+        if (<should update>) {
+            c.store(...);
+        } else if (result.isAcquired()) {
+            // Wasn't updated, so release the lock.
+            txn.unlock();
+        }
+    }
+    txn.commit();
+} finally {
+    txn.exit();
+}
+```
+
