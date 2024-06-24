@@ -52,7 +52,7 @@ The [table](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Table.h
 | Repeatable&nbsp;read** | —                              | —                  | —               | —              | —
 | Read committed    | READ_COMMITTED                 | shared/upgradable* | exclusive       | yes            | with updater*
 | Read committed    | Auto-commit (null transaction) | shared/upgradable* | exclusive       | no             | with updater*
-| Read&nbsp;uncommitted  | READ_UNCOMMITTED               | none               | exclusive       | no             | no
+| Read uncommitted  | READ_UNCOMMITTED               | none               | exclusive       | no             | no
 | —                 | UNSAFE                         | none               | none            | no             | no
 
 \* When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Updater.html) instead of a [scanner](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Scanner.html), the read lock type is upgradable, and cursor stability is automatic.
