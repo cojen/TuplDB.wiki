@@ -9,7 +9,7 @@ When using the base API, the [isolation level](https://en.wikipedia.org/wiki/Iso
 | Read uncommitted | READ_UNCOMMITTED  | none           | exclusive       |
 | —                | UNSAFE            | none           | none            |
 
-For all modes except for UNSAFE, writing an entry acquires an exclusive lock, which is held until the transaction (or scope) finishes. If the transaction is null, then it behaves like a REPEATABLE_READ transaction with auto-commit behavior.
+For all modes except for UNSAFE, writing an entry acquires an exclusive lock, which is held until the transaction (or scope) finishes. If the transaction is null, then it behaves like a READ_COMMITTED transaction with auto-commit behavior.
 
 When reading an entry with a repeatable read isolation level, the associated read lock is held until the transaction (or scope) finishes. When updating an entry using the REPEATABLE_READ lock mode, the associated lock might need to be upgraded from a shared lock to an exclusive lock. Because this is deadlock prone, and so the upgrade attempt is [illegal](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/IllegalUpgradeException.html) by default. If desired, the [rule](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/LockUpgradeRule.html) can be changed to allow the upgrade to succeed under some circumstances.
 
