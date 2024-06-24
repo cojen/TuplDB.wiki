@@ -68,5 +68,8 @@ When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/
 | Repeatable read   | —                              | —              | —               | —              | —
 | Read committed    | READ_COMMITTED                 | upgradable     | exclusive       | yes            | yes
 | Read committed    | Auto-commit (null transaction) | upgradable     | exclusive       | no             | yes
-| Read uncommitted  | READ_UNCOMMITTED               | upgradable     | exclusive       | no             | yes
+| Read committed    | READ_UNCOMMITTED               | upgradable     | exclusive       | no             | yes
+| Read uncommitted  | —                              | —              | —               | —              | —
 | —                 | UNSAFE                         | none           | none            | no             | no
+
+Note that when using an updater, the read uncommitted isolation level isn't supported, and instead the stronger read committed mode is used instead.
