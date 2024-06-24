@@ -59,7 +59,7 @@ When using a [scanner](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/t
 | Read uncommitted  | READ_UNCOMMITTED               | none           | exclusive       | no             | no
 | —                 | UNSAFE                         | none           | none            | no             | no
 
-When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Updater.html):
+When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Updater.html), upgradable locks are used instead of shared locks, and cursor stability is supported for all isolation levels:
 
 | Isolation level   | Transaction mode               | Read lock type | Write lock type | Predicate lock | Cursor stability
 |-------------------|--------------------------------|----------------|-----------------|----------------|-----------------
