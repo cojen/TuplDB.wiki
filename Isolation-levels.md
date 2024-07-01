@@ -72,3 +72,4 @@ When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/
 | Read uncommitted  | —                              | —              | —               | —              | —
 | —                 | UNSAFE                         | none           | none            | no             | no
 
+When using either a scanner or an updater, a transaction with an explicit READ_COMMITTED mode uses a predicate lock, and so it's a bit stronger than what the read committed isolation level requires. The predicate lock prevents observing a row more than once if another transaction moves it to a different location within the table or secondary index. The other transaction must wait on the predicate lock instead. When using a null transaction, the isolation level is also read committed, but without the predicate lock.
