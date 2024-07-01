@@ -1,4 +1,4 @@
-When using the base API, the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) is controlled by the [lock mode](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/LockMode.html), which is UPGRADABLE_READ by default. It should be noted that the base API doesn't support the serializable isolation level.
+When using the base API, the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) is controlled by the [lock mode](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/LockMode.html), which is UPGRADABLE_READ by default. The locks only apply to individual entries (or rows), and for this reason the base API doesn't support the serializable isolation level.
 
 | Isolation level  | Transaction mode               | Read lock type | Write lock type
 |------------------|--------------------------------|----------------|----------------
