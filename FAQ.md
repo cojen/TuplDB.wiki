@@ -1,23 +1,23 @@
-## Q: What durability guarantees does Tupl offer?
+## Q: What durability guarantees does TuplDB offer?
 
-Tupl follows a copy-on-write design, with periodic checkpoints. This ensures that the database will not become corrupt due to an unexpected crash or power failure. All changes made up to the last checkpoint are guaranteed to be durable, as well as everything recovered from the redo log. The [DurabilityMode](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DurabilityMode.html) controls how changes are written to the redo log.
+TuplDB follows a copy-on-write design, with periodic checkpoints. This ensures that the database will not become corrupt due to an unexpected crash or power failure. All changes made up to the last checkpoint are guaranteed to be durable, as well as everything recovered from the redo log. The [DurabilityMode](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DurabilityMode.html) controls how changes are written to the redo log.
 
-## Q: How ACID are Tupl transactions?
+## Q: How ACID are TuplDB transactions?
 ### What is the maximum supported isolation level?
 Isolation levels are selected with the [LockMode](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/LockMode.html) enum. Note the lack of serializable or snapshot isolation.
 ### Are writes atomic and durable, i.e. what happens if the JVM is shut down during a commit (power loss, process killed, ...)? Will this corrupt the store?
 Neither JVM failure, OS crash, or power failures can corrupt the store. If a weak [DurabilityMode](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DurabilityMode.html) is used, then recent transactions might rollback. Atomicity isn't compromised.
-### Is Tupl using pessimistic locking, or is there some MVCC algorithm in place?
-Tupl only supports pessimistic locking. It's possible to implement read-only snapshots without major changes, but fully optimistic transactions would be difficult. Some of its capabilities can be achieved by setting the transaction lock timeout to zero, however.
+### Is TuplDB using pessimistic locking, or is there some MVCC algorithm in place?
+TuplDB only supports pessimistic locking. It's possible to implement read-only snapshots without major changes, but fully optimistic transactions would be difficult. Some of its capabilities can be achieved by setting the transaction lock timeout to zero, however.
 
 ## Q: What are the maximum key and value sizes?
 Keys can be as large as 2GiB, and values can be as large as 1EiB (with the default page size of 4096 bytes). Super large keys aren't recommended, since they're not optimized. Keys which are smaller than half the page size are optimized, which is about 2000 bytes when using the default page size. Applications which require large keys might benefit from a larger page size, which can be as large as 65536 bytes.
 
-## Q: Does Tupl require that the entire store fit into RAM?
+## Q: Does TuplDB require that the entire store fit into RAM?
 No. Pages are evicted as required, selecting the least recently used ones first. Always choose a large cache size for best performance.
 
-## Q: Is the initial startup time of a Tupl instance dependent on the size of the database? 
-Tupl startup time is influenced by redo log recovery time and the cache size. If a lot of changes were written to the redo log before a checkpoint was issued, then all those operations need to be replayed when the database is opened again. This cost can be reduced by enabling a [cache primer](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#cachePriming(boolean)), which pre-fetches pages before replaying the redo log. When a very large cache (>10GiB) is configured, it can take a few seconds for the pages to be allocated by the operating system itself. Installing an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/diag/EventListener.html) reveals how long each step takes.
+## Q: Is the initial startup time of a TuplDB instance dependent on the size of the database? 
+TuplDB startup time is influenced by redo log recovery time and the cache size. If a lot of changes were written to the redo log before a checkpoint was issued, then all those operations need to be replayed when the database is opened again. This cost can be reduced by enabling a [cache primer](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/DatabaseConfig.html#cachePriming(boolean)), which pre-fetches pages before replaying the redo log. When a very large cache (>10GiB) is configured, it can take a few seconds for the pages to be allocated by the operating system itself. Installing an [EventListener](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/diag/EventListener.html) reveals how long each step takes.
 
 ## Q: How can I perform non-transactional writes?
 
@@ -49,17 +49,17 @@ By using the `findNearby` method, the search cost to find the next ordered key i
 
 Consider using the [Sorter](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Database.html#newSorter()) if the records aren't already ordered.
 
-## Q: Why does Tupl not suffer from garbage collection issues?
+## Q: Why does TuplDB not suffer from garbage collection issues?
 
-Generational garbage collectors work best at collecting objects which have a very short lifetime. Objects which reach the old generation should be retained as long as possible, to avoid expensive full collections. When the old generation is collected, the cost can be reduced if the number of objects visited is minimized. Tupl exploits this behavior by recycling objects as much as possible, all of which reside in the old generation. The design favors multipurpose objects over specialization, which makes recycling more effective.
+Generational garbage collectors work best at collecting objects which have a very short lifetime. Objects which reach the old generation should be retained as long as possible, to avoid expensive full collections. When the old generation is collected, the cost can be reduced if the number of objects visited is minimized. TuplDB exploits this behavior by recycling objects as much as possible, all of which reside in the old generation. The design favors multipurpose objects over specialization, which makes recycling more effective.
 
-Tupl's cache is primarily backed by a set of Nodes pointing to off heap memory, where each unit of memory is a fixed sized page. Nodes are recycled for use by b-trees, undo logs, free lists, and large values. Off heap memory is allocated at startup by a single call to mmap (anonymous), although additional pages are allocated using malloc if the cache is configured to grow over time.
+TuplDB's cache is primarily backed by a set of Nodes pointing to off heap memory, where each unit of memory is a fixed sized page. Nodes are recycled for use by b-trees, undo logs, free lists, and large values. Off heap memory is allocated at startup by a single call to mmap (anonymous), although additional pages are allocated using malloc if the cache is configured to grow over time.
 
 All the data structures for managing Nodes rely exclusively on long-lived objects. An "intrusive" design is used, in which the Nodes themselves participate in the collections. They manage their own hash collision chains and linked list references. The use of standard Java collections would cause internal entry objects to be created, which in turn causes more work for the garbage collector.
 
 ## Q: Can a very large cache still cause garbage collection issues?
 
-Although Tupl's design minimizes garbage collection issues, it cannot fully prevent them.
+Although TuplDB's design minimizes garbage collection issues, it cannot fully prevent them.
 
 Other tips for improving performance with large caches:
 
