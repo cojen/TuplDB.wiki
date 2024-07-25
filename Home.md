@@ -1,4 +1,4 @@
-Welcome to the Tupl wiki!
+Welcome to the TuplDB wiki!
 
-* [FAQ](https://github.com/cojen/Tupl/wiki/FAQ)
-* [Replication](https://github.com/cojen/Tupl/wiki/Replication)
+* [FAQ](https://github.com/cojen/TuplDB/wiki/FAQ)
+* [Replication](https://github.com/cojen/TuplDB/wiki/Replication)
