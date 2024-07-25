@@ -1,4 +1,4 @@
-Here's a simple Tupl performance comparison between EXT4 and F2FS. The test inserted random keys into a new database, as quickly as possible, with no transactions. The file wasn't striped, and the file system was freshly formatted before each test.
+Here's a simple TuplDB performance comparison between EXT4 and F2FS. The test inserted random keys into a new database, as quickly as possible, with no transactions. The file wasn't striped, and the file system was freshly formatted before each test.
 
 * Threads: 16
 * Key: 8 bytes
