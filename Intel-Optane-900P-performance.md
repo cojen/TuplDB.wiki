@@ -1,4 +1,4 @@
-I wanted to see what kind of performance I could achieve with TuplDB on the new Optane 900P SSD. Just like the earlier tests, this one inserted random keys into a new TuplDB database, as quickly as possible, with no transactions.
+I wanted to see what kind of performance I could achieve with TuplDB on the new Optane 900P SSD. Just like the earlier tests, this one inserted random keys into a new TuplDB instance, as quickly as possible, with no transactions.
 
 * Key: 8 bytes
 * Value: 0 bytes
