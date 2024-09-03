@@ -59,6 +59,8 @@ The bars labeled "Tupl" and "LMDB" are copied from the earlier chart which used 
 
 With LMDB, no performance gain was observed when using the block device, and it appears that there might be a slight performance regression. TuplDB is able to achieve better performance when using the block device, and with `O_DIRECT` it's even faster.
 
+It should be noted that TuplDB also supports using `mmap`, and the performance of this mode closely matched that of LMDB. The limiting factor appears to be `mmap` itself and not anything particular in LMDB, other than it's reliance on `mmap`.
+
 ### Random scan performance
 
 This test ran with the same database which was prepared for the random read performance test. Like the earlier test, it randomly selects a key over a specific range. The difference is that it scans over 100 entries using a cursor instead of retrieving a single value.
