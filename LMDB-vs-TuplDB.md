@@ -49,7 +49,7 @@ The second chart is averaging over the 700 to 900 million key range, and so the 
 
 ### Block device performance
 
-This is another random read performance test, but with TuplDB and LMDB configured to access a block device, bypassing the file system. TuplDB supports opening the block device in a "normal" mode, and it also supports `O_DIRECT`. The released version of LMDB (at this time) doesn't support block device access, and so these tests were run against a development branch. The feature will be fully available in the 1.0 version. LMDB doesn't support opening the block device using `O_DIRECT` because the feature doesn't make sense when using `mmap`.
+This is another random read performance test, but with TuplDB and LMDB configured to access a block device, bypassing the file system. TuplDB supports opening the block device in a "normal" mode, and it also supports `O_DIRECT`. The released version of LMDB (at this time) doesn't support block device access, and so these tests were run against a development branch. The feature will be fully available in the 1.0 version. LMDB doesn't support opening the block device using `O_DIRECT` because it doesn't make sense when using `mmap`.
 
 The interesting results are in the read scalability test, when the range of entries doesn't fit in the cache.
 
