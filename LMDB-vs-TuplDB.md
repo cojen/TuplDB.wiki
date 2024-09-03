@@ -47,6 +47,18 @@ For the first chart, the performance over the 100 to 300 million key range was a
 
 The second chart is averaging over the 700 to 900 million key range, and so the range of entries doesn't fit in the cache. TuplDB outperforms LMDB in a few cases, and vice versa. As was also seen in the earlier chart, TuplDB is definitely faster than LMDB when more threads are running than is physically available. In practice however, it's safe to assume that TuplDB and LMDB read performance (of a single value) is essentially the same.
 
+### Block device performance
+
+This is another random read performance test except when TuplDB and LMDB were configured to access a block device, bypassing the file system. TuplDB supports opening the block device in a "normal" mode, and it also supports `O_DIRECT`. The released version of LMDB (at this time) doesn't support block device access, and so these tests were run against a development branch. The feature will be fully available in the 1.0 version. LMDB doesn't support opening the block device using `O_DIRECT` because the feature doesn't make sense when using `mmap`.
+
+The interesting results are in the read scalability test, when the range of entries doesn't fit in the cache.
+
+![rr_scalability_2](https://github.com/user-attachments/assets/62c82f7b-1d13-4bd8-a22f-6270aba61af7)
+
+The bars labeled "Tupl" and "LMDB" are copied from the earlier chart which used the file system (ext4). The "-bdev" bars show performance against the block device, and the "-odirect" bar shows the performance of the block device when combined with `O_DIRECT`.
+
+With LMDB, no performance gain was observed when using the block device, and it appears that there might be a slight performance regression. TuplDB is able to achieve better performance when using the block device, and with `O_DIRECT` it's even faster.
+
 ### Random scan performance
 
 This test ran with the same database which was prepared for the random read performance test. Like the earlier test, it randomly selects a key over a specific range. The difference is that it scans over 100 entries using a cursor instead of retrieving a single value.
@@ -98,7 +110,7 @@ Not surprisingly, TuplDB scales better than LMDB in the mix test, since it alrea
 
 By design LMDB only supports a single writer, and it relies on memory mapping for persisting data to the file system. TuplDB on the other hand is designed to support high concurrency, and it manages it's own cache instead of using a memory mapped file. As a result, the TuplDB design is much more complicated than LMDB, but this complexity doesn't cause any measurable overhead when compared to LMDB.
 
-The performance of simple read operations is essentially the same for both databases, but for all other kinds of operations, TuplDB is much faster. With TuplDB, inserts are faster, scans are faster, and updates are faster. An application which mostly performs simple read operations would work just fine with LMDB, but if access patterns change, then TuplDB might be a better choice.
+The performance of simple read operations when using the file system is essentially the same for both databases, but for all other kinds of operations, TuplDB is much faster. With TuplDB, inserts are faster, scans are faster, updates are faster, and block device access is faster. An application which mostly performs simple read operations and fits in memory would work just fine with LMDB, but if the access patterns change, then TuplDB might be a better choice.
 
 It's possible that some overhead with LMDB Java is due to the JNR access layer. An improved Java binding might allow LMDB to exceed TuplDB performance for simple read operations, but I wouldn't expect this to have any effect at improving performance for the other operations.
 
