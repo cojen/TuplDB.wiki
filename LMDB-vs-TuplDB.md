@@ -116,7 +116,15 @@ The performance of simple read operations when using the file system is essentia
 
 It's possible that some overhead with LMDB Java is due to the JNR access layer. An improved Java binding might allow LMDB to exceed TuplDB performance for simple read operations, but I wouldn't expect this to have any effect at improving performance for the other operations.
 
+## Addendum
 
+### Random insert performance against a block device
 
+This chart shows TuplDB random insert performance against a block device, in various configurations, as compared to a plain file. The data for the plain file is the same as was shown in the earlier "Random insert performance" section.
 
+![ri](https://github.com/user-attachments/assets/a092462e-33c8-4cfe-b99f-5600d4421db1)
+
+The data lines labeled as "odirect" are against a block device using `O_DIRECT`. The "crc" label indicates that CRC32C checksums are enabled, and the "ciper" label indicates that encryption was also enabled. To get good write performance with `O_DIRECT`, the configuration enabled up to 15 checkpoint threads to be running.
+
+The best performance is achieved when using `O_DIRECT` by itself, and adding checksums and encryption adds some overhead. Even with this overhead, it still outperforms a plain file, at least when using the ext4 file system.
 
