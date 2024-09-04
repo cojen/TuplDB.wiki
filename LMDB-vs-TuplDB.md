@@ -126,5 +126,5 @@ This chart shows TuplDB random insert performance against a block device, in var
 
 The data lines labeled as "odirect" are against a block device using `O_DIRECT`. The "crc" label indicates that CRC32C checksums are enabled, and the "ciper" label indicates that encryption was also enabled. To get good write performance with `O_DIRECT`, the configuration enabled up to 15 checkpoint threads to be running.
 
-The best performance is achieved when using `O_DIRECT` by itself, and adding checksums and encryption adds some overhead. Even with this overhead, it still outperforms a plain file, at least when using the ext4 file system.
+The best performance is achieved when using `O_DIRECT` by itself, and enabling checksums and encryption adds some overhead. Even with this overhead, it still outperforms a plain file, at least when using the ext4 file system.
 
