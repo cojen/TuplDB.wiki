@@ -122,9 +122,7 @@ It's possible that some overhead with LMDB Java is due to the JNR access layer. 
 
 This chart shows TuplDB random insert performance against a block device, in various configurations, as compared to a plain file. The data for the plain file is the same as was shown in the earlier "Random insert performance" section.
 
-![ri](https://github.com/user-attachments/assets/a092462e-33c8-4cfe-b99f-5600d4421db1)
-
-The y-axis should be labeled as "inserts per second", but the newest version of LibreOffice (24.8.0.3) drops the label when exporting the graph as an svg for no good reason.
+![ri](https://github.com/user-attachments/assets/8474b82a-ad9b-401e-880e-5ce9214f8c70)
 
 The data lines labeled as "odirect" are against a block device using `O_DIRECT`. The "crc" label indicates that CRC32C checksums are enabled, and the "ciper" label indicates that encryption was also enabled. To get good write performance with `O_DIRECT`, the configuration enabled up to 15 checkpoint threads to be running.
 
