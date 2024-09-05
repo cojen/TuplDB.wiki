@@ -124,7 +124,11 @@ This chart shows TuplDB random insert performance against a block device, in var
 
 ![ri](https://github.com/user-attachments/assets/a092462e-33c8-4cfe-b99f-5600d4421db1)
 
+The y-axis should be labeled as "inserts per second", but the newest version of LibreOffice (24.8.0.3) drops the label when exporting the graph as an svg for no good reason.
+
 The data lines labeled as "odirect" are against a block device using `O_DIRECT`. The "crc" label indicates that CRC32C checksums are enabled, and the "ciper" label indicates that encryption was also enabled. To get good write performance with `O_DIRECT`, the configuration enabled up to 15 checkpoint threads to be running.
 
 The best performance is achieved when using `O_DIRECT` by itself, and enabling checksums and encryption adds some overhead. Even with this overhead, it still outperforms a plain file, at least when using the ext4 file system.
+
+
 
