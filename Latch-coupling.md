@@ -12,7 +12,7 @@ To test the performance of the clutch compared to an ordinary latch, an in-memor
 
 ![Clutch vs  Latch](https://github.com/user-attachments/assets/9825e365-b95f-498a-8f32-1d160869a245)
 
-As can be seen in the chart, the latch performance actually increases as the range percentage increases. This is because as the search range gets bigger, the threads span out over many different internal B-tree nodes and experience less contention. As the range gets larger, performance dips due to reduced CPU cache locality — it has to fetch from main memory more often.
+As can be seen in the chart, the latch performance actually increases as the range percentage increases. This is because as the search range gets larger, the threads span out over many different internal B-tree nodes and experience less contention. As the range gets even larger, performance dips due to reduced CPU cache locality — it has to fetch from main memory more often.
 
 The clutch is much less affected by contention, and the chart shows substantially higher performance when cache locality is highest. Even as the performance dips due to reduced cache locality, the clutch still outperforms the latch. Although not shown on the chart, the clutch maintains it's performance advantage even when the range is at 100%. With this range, reads are completely random, and so they experience the worst cache locality. But the internal nodes remain in the CPU cache, and they're still contended. It's for this reason that the clutch always outperforms a regular latch.
 
