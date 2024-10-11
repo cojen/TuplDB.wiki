@@ -8,7 +8,7 @@ The clutch ordinarily acts like a regular latch, but it's adaptive. When content
 
 ### Performance
 
-To test the performance of the clutch compared to an ordinary latch, an in-memory TuplDB instance is filled with 1 billion 8-byte keys which map to empty values. The test machine has eight physical CPU cores, and eight threads are launched which randomly read over a range of values, centered around the middle. The range of values is a percentage over the total 1 billion range, and it starts small and ramps up to 25%. Small ranges have high cache locality but they also have high latch contention.
+To test the performance of the clutch compared to an ordinary latch, an in-memory TuplDB instance is filled with 1 billion 8-byte keys which map to empty values. The test machine has eight physical CPU cores, and eight threads are launched which randomly read over a range of values, centered around the middle. The range of values is a percentage of the total 1 billion range, and it starts small and ramps up to 25%. Small ranges have high cache locality, but they also have high latch contention.
 
 ![Clutch vs  Latch](https://github.com/user-attachments/assets/9825e365-b95f-498a-8f32-1d160869a245)
 
