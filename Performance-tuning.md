@@ -21,3 +21,5 @@ DEBUG: DirectPageOps kind: internal
 * internal &mdash; is using `jdk.internal.misc.Unsafe`
 * sun &mdash; is using `sun.misc.Unsafe`
 * ffm &mdash; is using the FFM API
+
+The type can be explicitly specified using a system property: `-Dorg.cojen.tupl.core.DirectPageOpsSelector=internal`.
