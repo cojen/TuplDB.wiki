@@ -4,7 +4,9 @@ The default cache size is 4MiB (with the default page size), which is good enoug
 
 ## Use large OS pages
 
-The cache is allocated using large OS pages (transparent huge pages on Linux), but the JVM can benefit from large pages too. Enable it with `-XX:+UseLargePages -XX:+UseTransparentHugePages`. ZGC requires [special configuration](https://wiki.openjdk.org/display/zgc/Main#Main-EnablingTransparentHugePagesOnLinux) to ensure that it works effectively.
+The cache is allocated using large OS pages (transparent huge pages on Linux), but the JVM can benefit from large pages too. Enable it with `-XX:+UseLargePages -XX:+UseTransparentHugePages`. The latter option is for Linux only.
+
+The operating system requires [special configuration](https://docs.oracle.com/en/java/javase/24/docs/specs/man/java.html#large-pages) to enable large pages, and ZGC requires [additional configuration](https://wiki.openjdk.org/display/zgc/Main#Main-EnablingTransparentHugePagesOnLinux) to ensure that it works effectively.
 
 ## Enable Unsafe memory access
 
