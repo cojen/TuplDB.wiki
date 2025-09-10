@@ -73,7 +73,7 @@ First deactivate the group member, and then run the [`RemoveMember`](https://tup
 
 # Reconfiguration
 
-If a database was initially configured without replication, it can be converted by cleanly shutting down, and then reopening it with replication enabled. If no shutdown is performed, and exception is thrown when opening the database:
+If a database was initially configured without replication, it can be converted by cleanly shutting down, and then reopening it with replication enabled. If no shutdown is performed, an exception is thrown when opening the database:
 
 ```
 org.cojen.tupl.DatabaseException: Database is currently configured without a replicator.
@@ -94,7 +94,7 @@ Disabling replication requires a different procedure, and a clean shutdown is st
 org.cojen.tupl.DatabaseException: Database must be configured with a replicator, identified by...
 ```
 
-All of the `repl` files must be deleted, and then a signaling `redo` log file must be created:
+All of the `repl` files must be deleted, and a signaling `redo` log file must be created:
 
 ```
 rm mydb.repl.*
