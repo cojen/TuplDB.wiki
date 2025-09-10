@@ -71,6 +71,39 @@ Only the leader can succeed in writing to the database. Writing to a replica cau
 
 First deactivate the group member, and then run the [`RemoveMember`](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/repl/RemoveMember.html) tool.
 
+# Reconfiguration
+
+If a database was initially configured without replication, it can be converted by cleanly shutting down, and then reopening it with replication enabled. If no shutdown is performed, and exception is thrown when opening the database:
+
+```
+org.cojen.tupl.DatabaseException: Database is currently configured without a replicator.
+  Conversion isn't possible when redo log files exist. A clean shutdown is required.
+```
+
+Strictly speaking, a clean shutdown isn't required. All of the `redo` log files can be simply deleted instead. Unfortunately, this rolls back any transactions recorded in the log. The log file can be inspected by running the `org.cojen.tupl.core.RedoEventPrinter` tool, passing in the base file name and the redo log number. Here's what it prints for an effectively empty log, which can be safely deleted:
+
+```
+Redo timestamp: 2025-09-07T03:44:24.724Z
+Redo reset
+Redo shutdown: 2025-09-07T03:44:26.025Z
+```
+
+Disabling replication requires a different procedure, and a clean shutdown is still recommended. If only the configuration is changed, an exception is thrown when opening the database:
+
+```
+org.cojen.tupl.DatabaseException: Database must be configured with a replicator, identified by...
+```
+
+All of the `repl` files must be deleted, and then a signaling `redo` log file must be created:
+
+```
+rm mydb.repl.*
+touch mydb.redo.0
+```
+
+This signals the intent to open without replication. When the database is opened, the signaling `redo` log file is replaced with the correct one.
+
+
 # Differences from Raft
 
 * Not strictly durable except during elections and membership changes.
