@@ -69,7 +69,7 @@ Only the leader can succeed in writing to the database. Writing to a replica cau
 
 # Removing group members
 
-First deactivate the group member, and then run the [RemoveMember](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/repl/RemoveMember.html) tool.
+First deactivate the group member, and then run the [`RemoveMember`](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/repl/RemoveMember.html) tool.
 
 # Differences from Raft
 
