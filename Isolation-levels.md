@@ -1,6 +1,6 @@
 When using the base API, the [isolation level](https://en.wikipedia.org/wiki/Isolation_(database_systems)) is controlled by the [lock mode](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/LockMode.html), which is UPGRADABLE_READ by default. The locks only apply to individual entries (or rows), and for this reason the base API doesn't support the serializable isolation level.
 
-| Isolation level  | Transaction mode               | Read lock type | Write lock type
+| Isolation level  | Lock mode                      | Read lock type | Write lock type
 |------------------|--------------------------------|----------------|----------------
 | Serializable     | —                              | —              | —
 | Repeatable read  | UPGRADABLE_READ                | upgradable     | exclusive
@@ -49,7 +49,7 @@ Note than when using the table API, a pure repeatable read isolation level canno
 
 When using a [scanner](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Scanner.html):
 
-| Isolation level   | Transaction mode               | Read lock type | Write lock type | Predicate lock | Cursor stability
+| Isolation level   | Lock mode                      | Read lock type | Write lock type | Predicate lock | Cursor stability
 |-------------------|--------------------------------|----------------|-----------------|----------------|-----------------
 | Serializable      | UPGRADABLE_READ                | upgradable     | exclusive       | yes            | yes
 | Serializable      | REPEATABLE_READ                | shared         | exclusive       | yes            | yes
@@ -61,7 +61,7 @@ When using a [scanner](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/t
 
 When using an [updater](https://tupl.cojen.org/javadoc/org.cojen.tupl/org/cojen/tupl/Updater.html), upgradable locks are used instead of shared locks, and cursor stability is supported for all isolation levels. The read uncommitted isolation level isn't supported, and instead the stronger read committed level is used.
 
-| Isolation level   | Transaction mode               | Read lock type | Write lock type | Predicate lock | Cursor stability
+| Isolation level   | Lock mode                      | Read lock type | Write lock type | Predicate lock | Cursor stability
 |-------------------|--------------------------------|----------------|-----------------|----------------|-----------------
 | Serializable      | UPGRADABLE_READ                | upgradable     | exclusive       | yes            | yes
 | Serializable      | REPEATABLE_READ                | upgradable     | exclusive       | yes            | yes
