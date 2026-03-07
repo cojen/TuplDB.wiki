@@ -30,16 +30,13 @@ Records should be ordered by key, and then use the [`findNearby`](https://tupl.c
 ```java
     Index ix = ...
     // For best performance, inserts are non-transactional.
-    Cursor fill = ix.newCursor(Transaction.BOGUS);
-    try {
+    try (Cursor fill = ix.newCursor(Transaction.BOGUS)) {
         while (more records to insert) {
             byte[] key = ...
             byte[] value = ...
             fill.findNearby(key);
             fill.store(value);
         }
-    } finally {
-        fill.reset();
     }
     // Ensure that all non-transactional changes are committed.
     db.checkpoint();
