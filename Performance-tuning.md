@@ -6,11 +6,11 @@ The default cache size is 4MiB (with the default page size), which is good enoug
 
 The cache is allocated using large OS pages (transparent huge pages on Linux), but the JVM can benefit from large pages too. Enable it with `-XX:+UseLargePages -XX:+UseTransparentHugePages`. The latter option is for Linux only.
 
-The operating system requires [special configuration](https://docs.oracle.com/en/java/javase/24/docs/specs/man/java.html#large-pages) to enable large pages, and ZGC requires [additional configuration](https://wiki.openjdk.org/display/zgc/Main#Main-EnablingTransparentHugePagesOnLinux) to ensure that it works effectively.
+The operating system requires [special configuration](https://docs.oracle.com/en/java/javase/26/docs/specs/man/java.html#large-pages) to enable large pages, and ZGC requires [additional configuration](https://wiki.openjdk.org/display/zgc/Main#Main-EnablingTransparentHugePagesOnLinux) to ensure that it works effectively.
 
 ## Enable Unsafe memory access
 
-TuplDB requires unsafe memory access in order to function, which is provided by the [FFM](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/foreign/package-summary.html) API. Access to it must be enabled with `--enable-native-access=org.cojen.tupl` or `--enable-native-access=ALL-UNNAMED` (if not loaded as a module).
+TuplDB requires unsafe memory access in order to function, which is provided by the [FFM](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/foreign/package-summary.html) API. Access to it must be enabled with `--enable-native-access=org.cojen.tupl` or `--enable-native-access=ALL-UNNAMED` (if not loaded as a module).
 
 If possible, TuplDB will attempt to bypass the FFM API for improved performance, by using `sun.misc.Unsafe` or `jdk.internal.misc.Unsafe`. To ensure that this works, use `--add-exports java.base/jdk.internal.misc=org.cojen.tupl` or `--add-exports java.base/jdk.internal.misc=ALL-UNNAMED` (if not loaded as a module).
 
