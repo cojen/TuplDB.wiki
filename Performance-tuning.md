@@ -25,3 +25,11 @@ DEBUG: DirectPageOps kind: internal
 * ffm &mdash; is using the FFM API
 
 The type can be explicitly specified using a system property: `-Dorg.cojen.tupl.core.DirectPageOpsSelector=internal`.
+
+## Disable G1 GC concurrent refinement
+
+[JEP 522](https://openjdk.org/jeps/522) introduced a performance regression. It causes G1 GC refinement threads to run too frequently, consuming extra CPU resources. As a workaround, use ZGC or use one of these options: `-XX:G1ConcRefinementThreads=0` or `-XX:-G1UseConcRefinement`.
+
+See also: [JDK-8368946](https://bugs.openjdk.org/browse/JDK-8368946)
+
+
