@@ -60,10 +60,10 @@ Although TuplDB's design minimizes garbage collection issues, it cannot fully pr
 
 Other tips for improving performance with large caches:
 
-* [-XX:+PerfDisableSharedMem](https://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
-* [-XX:+UseCondCardMark](https://web.archive.org/web/20201127183254/https://blogs.oracle.com/dave/false-sharing-induced-by-card-table-marking)  -- Reduce CPU cache pollution.
+* [`-XX:+PerfDisableSharedMem`](https://www.evanjones.ca/jvm-mmap-pause.html) -- Disable mapped file which can create GC pauses.
+* [`-XX:G1ConcRefinementThreads=0`](https://github.com/cojen/TuplDB/wiki/Performance-tuning#disable-g1-gc-concurrent-refinement) -- Disable G1 GC concurrent refinement.
 * Use a concurrent collector like [ZGC](https://wiki.openjdk.java.net/display/zgc/Main) or [Shenandoah](https://wiki.openjdk.java.net/display/shenandoah).
-* -XX:+UseLargePages -XX:+UseTransparentHugePages -- improves overall JVM performance with large heaps.
+* `-XX:+UseLargePages` `-XX:+UseTransparentHugePages` -- improves overall JVM performance with large heaps.
 
 When using the large pages option, ZGC requires [special attention](https://wiki.openjdk.org/display/zgc/Main#Main-EnablingTransparentHugePagesOnLinux) to ensure it works effectively. 
 
